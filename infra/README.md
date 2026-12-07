@@ -37,3 +37,24 @@ docker compose @c run --rm migrate psql -X -f /sql/verify.sql
 ```
 
 Migration 001 snapshots the starter contract. Migration 002 grants service permissions and adds time-range indexes. Add future contract changes as new numbered migrations. The migration ledger and a transaction-level advisory lock protect repeated and concurrent runs. Verification logs in as each service and rolls back test writes.
+
+## Local forecast monitoring demonstration
+
+Grafana plots the latest published synthetic window at http://localhost:3000/d/gridsense-monitor. Prometheus evaluates the rules every five seconds; inspect firing alerts at http://localhost:9090/alerts. The exporter holds the last observation until a new window is submitted. Its observation timestamp is available as `gridsense_observation_timestamp_seconds`. This demonstration uses local alerts visible in the browser.
+
+Run from the repository root in PowerShell with Docker Desktop running:
+
+```powershell
+$env:GIT_COMMIT = (git rev-parse HEAD).Trim()
+$c = @('-f','infra/compose.mlflow.yaml','-f','infra/compose.lifecycle.yaml','-f','infra/compose.monitoring.yaml')
+docker compose @c build lifecycle
+docker compose @c up -d --wait mlflow prefect metrics prometheus grafana
+docker compose @c run --rm -T lifecycle python -m pytest -q -p no:cacheprovider infra/monitoring
+docker compose @c run --rm -T lifecycle python -m infra.monitoring.observe infra/monitoring/stable.json
+Start-Sleep -Seconds 12
+docker compose @c run --rm -T lifecycle python -m infra.monitoring.observe infra/monitoring/shifted.json
+```
+
+The fixed reference and bin boundaries live in `infra/monitoring/reference.json`. Each observation row pairs its recent load, prediction and eventual actual in kW. Missing actuals are excluded from WAPE; an all-missing or zero-total batch has no WAPE value. PSI compares the input distribution against the reference. The fixture replays a constant 95 kW synthetic baseline. The demo thresholds are PSI >= 0.25 or WAPE >= 0.15. Either breach starts the existing gated Prefect lifecycle in the isolated `monitor-demo` namespace. Repeated breaches reuse the incident result until a healthy batch clears it. An interrupted process between training completion and incident-state persistence may retry training.
+
+Publish the stable window again to clear the alerts. Integrating production observations requires time- and feeder-aligned predictions/actuals, model-version-specific references, calibrated thresholds, and a recurring ingestion job.
