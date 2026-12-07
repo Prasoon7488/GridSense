@@ -20,3 +20,5 @@ For a training script on the same computer, use `http://localhost:5000` as the M
 ### Demonstrate promotion and rollback
 
 Run `.\infra\start-tracking.ps1 -RegistryDemo` from PowerShell. Each run creates a new synthetic registered model, checks that the challenger improves the single holdout prediction, promotes it, then restores the original champion. The script loads the champion by alias and verifies its version and prediction after each switch. The example threshold is for the demo only.
+
+See [automated model lifecycle](lifecycle/README.md) for Prefect training, evaluation, promotion and rollback.

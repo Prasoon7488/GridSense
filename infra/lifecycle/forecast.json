@@ -1,0 +1,31 @@
+{
+  "task": "forecast",
+  "namespace": "synthetic",
+  "adapter": "infra.lifecycle.synthetic",
+  "dataset_version": "synthetic-v1",
+  "configuration": {
+    "task": "forecast"
+  },
+  "parameters": {
+    "strategy": "mean"
+  },
+  "holdout": "infra/lifecycle/forecast-holdout.json",
+  "holdout_sha256": "07e8f26b775f5c73628fe1487cc3b2ac2cf6390f1f9cd68f31197aa193eb9401",
+  "features": {
+    "hour": "int64"
+  },
+  "policy": {
+    "primary": "wape",
+    "lower": {},
+    "upper": {
+      "wape": 0.25,
+      "rmse_kw": 25
+    },
+    "minimize": true,
+    "improvement": 0.02,
+    "max_latency_ms": 100,
+    "max_bytes": 2000000,
+    "prediction_min": 0,
+    "prediction_max": null
+  }
+}

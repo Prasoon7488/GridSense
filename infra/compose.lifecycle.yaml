@@ -1,0 +1,38 @@
+services:
+  prefect:
+    image: gridsense-lifecycle:local
+    build: ./lifecycle
+    command: ["prefect", "server", "start", "--host", "0.0.0.0"]
+    environment:
+      PREFECT_HOME: /state/prefect
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+    volumes:
+      - lifecycle-state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4200/api/health', timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 50
+  lifecycle:
+    image: gridsense-lifecycle:local
+    build: ./lifecycle
+    network_mode: service:mlflow
+    working_dir: /workspace
+    environment:
+      PREFECT_API_URL: http://prefect:4200/api
+      MLFLOW_TRACKING_URI: http://localhost:5000
+      PREFECT_SERVER_ANALYTICS_ENABLED: "false"
+      GIT_COMMIT: ${GIT_COMMIT:-}
+      GIT_PYTHON_REFRESH: quiet
+      PREFECT_HOME: /state/prefect
+      LIFECYCLE_LOCK_DIR: /state/locks
+    volumes:
+      - ../:/workspace:ro
+      - lifecycle-state:/state
+    depends_on:
+      prefect:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+volumes:
+  lifecycle-state:

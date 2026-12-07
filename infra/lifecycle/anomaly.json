@@ -1,0 +1,30 @@
+{
+  "task": "anomaly",
+  "namespace": "synthetic",
+  "adapter": "infra.lifecycle.synthetic",
+  "dataset_version": "synthetic-v1",
+  "configuration": {
+    "task": "anomaly"
+  },
+  "parameters": {
+    "strategy": "mean"
+  },
+  "holdout": "infra/lifecycle/anomaly-holdout.json",
+  "holdout_sha256": "867f6fda08fb44211c4ef65e08e7d5569256d1752402f66f7693cf04d872fafa",
+  "features": {
+    "hour": "int64"
+  },
+  "policy": {
+    "primary": "average_precision",
+    "lower": {
+      "average_precision": 0.5
+    },
+    "upper": {},
+    "minimize": false,
+    "improvement": 0.02,
+    "max_latency_ms": 100,
+    "max_bytes": 2000000,
+    "prediction_min": 0,
+    "prediction_max": 1
+  }
+}
