@@ -1,0 +1,34 @@
+name: PostgreSQL contract
+on:
+  pull_request:
+    paths:
+      - 'contracts/tables.sql'
+      - 'infra/postgres/**'
+      - 'infra/compose.postgres.yaml'
+      - '.github/workflows/postgres.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrations-and-permissions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSE_FILE: infra/compose.postgres.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate disposable database credentials
+        run: |
+          for key in DB_PASSWORD DB_INGEST_PASSWORD DB_FORECAST_PASSWORD DB_ANOMALY_PASSWORD DB_AGENT_PASSWORD; do
+            value=$(openssl rand -hex 32)
+            echo "::add-mask::$value"
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+      - run: docker compose up -d --wait db
+      - name: Apply migrations and verify repeatability
+        run: |
+          docker compose run --rm -T migrate
+          docker compose run --rm -T migrate
+      - run: docker compose run --rm -T migrate psql -X -f /sql/verify.sql

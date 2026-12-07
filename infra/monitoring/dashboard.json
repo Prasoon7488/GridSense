@@ -1,0 +1,106 @@
+{
+  "title": "GridSense synthetic forecast monitoring",
+  "uid": "gridsense-monitor",
+  "schemaVersion": 40,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Recent-load distribution (PSI)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gridsense-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "gridsense_input_psi",
+          "legendFormat": "Observed",
+          "refId": "A"
+        },
+        {
+          "expr": "gridsense_psi_limit",
+          "legendFormat": "Alert limit",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Forecast error (WAPE)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gridsense-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "gridsense_forecast_wape",
+          "legendFormat": "Observed",
+          "refId": "A"
+        },
+        {
+          "expr": "gridsense_wape_limit",
+          "legendFormat": "Alert limit",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Firing alerts",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gridsense-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "expr": "ALERTS{alertname=~\"GridSense.*\",alertstate=\"firing\"}",
+          "legendFormat": "{{alertname}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

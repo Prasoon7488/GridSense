@@ -1,0 +1,29 @@
+name: Model lifecycle
+on:
+  pull_request:
+    paths:
+      - 'infra/lifecycle/**'
+      - 'infra/compose.lifecycle.yaml'
+      - 'infra/compose.mlflow.yaml'
+      - 'infra/example_run.py'
+      - 'infra/registry_demo.py'
+      - '.github/workflows/lifecycle.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GIT_COMMIT: ${{ github.sha }}
+      COMPOSE_FILE: infra/compose.mlflow.yaml:infra/compose.lifecycle.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build lifecycle
+      - run: docker compose up -d --wait mlflow prefect
+      - run: docker compose run --rm -T lifecycle python -m pytest -q -p no:cacheprovider infra/lifecycle
+      - if: failure()
+        run: docker compose logs --tail 100 mlflow prefect
