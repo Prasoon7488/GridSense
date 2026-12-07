@@ -1,0 +1,12 @@
+{
+    "model": "GRU",
+    "MAE": 7.412047863006592,
+    "RMSE": 33.86572318777867,
+    "MAPE": 16.48971939086914,
+    "R2": 0.3872494101524353,
+    "validation_MAE": 7.9531168937683105,
+    "baseline_MAE": 6.380614884256789,
+    "training_sequences": 42167,
+    "validation_sequences": 7552,
+    "testing_sequences": 12535
+}
