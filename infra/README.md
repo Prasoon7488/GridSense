@@ -22,3 +22,18 @@ For a training script on the same computer, use `http://localhost:5000` as the M
 Run `.\infra\start-tracking.ps1 -RegistryDemo` from PowerShell. Each run creates a new synthetic registered model, checks that the challenger improves the single holdout prediction, promotes it, then restores the original champion. The script loads the champion by alias and verifies its version and prediction after each switch. The example threshold is for the demo only.
 
 See [automated model lifecycle](lifecycle/README.md) for Prefect training, evaluation, promotion and rollback.
+
+## Shared PostgreSQL database
+
+The database is available at localhost:5432 (Compose hostname `db`), database `gridsense`. Supply distinct passwords in the repository-root ignored `.env` using the names in `.env.example`. The admin password initializes a new volume. Each service connects with its own login: `gs_ingest`, `gs_forecast`, `gs_anomaly`, or `gs_agent`. The agent reaches model outputs via service APIs. The migration runner provisions the application passwords from the environment.
+
+From the repository root in PowerShell:
+
+```powershell
+$c = @('--env-file', '.env', '-f', 'infra/compose.mlflow.yaml', '-f', 'infra/compose.lifecycle.yaml', '-f', 'infra/compose.postgres.yaml')
+docker compose @c up -d --wait db
+docker compose @c run --rm migrate
+docker compose @c run --rm migrate psql -X -f /sql/verify.sql
+```
+
+Migration 001 snapshots the starter contract. Migration 002 grants service permissions and adds time-range indexes. Add future contract changes as new numbered migrations. The migration ledger and a transaction-level advisory lock protect repeated and concurrent runs. Verification logs in as each service and rolls back test writes.
