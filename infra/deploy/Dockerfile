@@ -1,4 +1,5 @@
-FROM ghcr.io/mlflow/mlflow:v3.10.0
+ARG MODEL_RUNTIME=ghcr.io/mlflow/mlflow:v3.10.0
+FROM ${MODEL_RUNTIME}
 WORKDIR /opt/gridsense
 COPY serving.py prepare.py ./
 ENV HOME=/tmp MLFLOW_TRACKING_URI=sqlite:////tmp/mlflow-local.db

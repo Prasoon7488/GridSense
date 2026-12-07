@@ -1,0 +1,7 @@
+services:
+  anomaly-lifecycle:
+    extends:
+      service: lifecycle
+      file: compose.lifecycle.yaml
+    image: gridsense-anomaly-runner:rf-v2
+    build: ./anomaly
