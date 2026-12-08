@@ -46,11 +46,14 @@ python infra/deploy/deploy.py --model gridsense-rf-v2-anomaly --image "gridsense
 From the repository root, use the project Python environment containing the ML and DL service requirements.
 
 ```powershell
+python -m infra.anomaly.refresh_inspections
 .\.venv-dl\Scripts\python.exe -m infra.anomaly.inspection_evaluation data/gold/inspection-evaluation.json
 .\.venv-dl\Scripts\python.exe -m infra.lifecycle.compare_forecasts data/gold/forecast-comparison.json
 $c = @('-f','infra/compose.mlflow.yaml','-f','infra/compose.lifecycle.yaml','-f','infra/compose.anomaly.yaml')
 docker compose @c run --rm -T anomaly-lifecycle python -m infra.lifecycle.log_evaluations
 ```
+
+For inspections, bronze is the read-only `data/raw/inspections.csv` source. The refresh command validates and upserts all outcomes into the PostgreSQL silver table `public.inspection_labels` and atomically exports `data/gold/inspection_labels.csv`. The report uses local midnight within the first and last timestamps of the supplied test readings as its eligibility window. Its summary separates inspections outside the window from eligible inspections missing scoring evidence.
 
 The inspection report pools eligible inspections across dates and ranks scores from local midnight on the inspection date. Scores use the historical API and require the previous hour and the same hour yesterday. The cutoffs of 3, 5 and 10 describe this labelled cohort. Estimating weekly field precision requires a defined inspection budget and outcomes for the selected meters.
 

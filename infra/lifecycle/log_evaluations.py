@@ -33,5 +33,5 @@ if __name__ == "__main__":
     record("gridsense-rf-v2-anomaly", "inspection-outcomes-midnight",
            json.loads(report.read_text())["summary"], report,
            {"readings_sha256": gold / "ml_test_labelled.csv",
-            "inspections_sha256": "data/raw/inspections.csv",
+            "inspections_sha256": gold / "inspection_labels.csv",
             "model_sha256": "services/ml/models/random_forest_v2.joblib"})
