@@ -14,6 +14,11 @@ SELECT NOT EXISTS (SELECT FROM platform_meta.migrations WHERE version=2) AS appl
 \ir 002_access.sql
 INSERT INTO platform_meta.migrations(version) VALUES (2);
 \endif
+SELECT NOT EXISTS (SELECT FROM platform_meta.migrations WHERE version=4) AS apply_v4 \gset
+\if :apply_v4
+\ir 004_feedback.sql
+INSERT INTO platform_meta.migrations(version) VALUES (4);
+\endif
 \getenv ingest DB_INGEST_PASSWORD
 \getenv forecast DB_FORECAST_PASSWORD
 \getenv anomaly DB_ANOMALY_PASSWORD

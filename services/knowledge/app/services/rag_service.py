@@ -8,10 +8,6 @@ from app.core.groq_client import (
     GROQ_MODEL
 )
 
-from app.services.hybrid_retrieval import (
-    load_search_resources,
-    search_documents
-)
 
 
 # =========================================================
@@ -23,7 +19,7 @@ chunks = None
 embedding_model = None
 bm25 = None
 
-groq_client = get_groq_client()
+
 
 INDEX_VERSION = None
 
@@ -42,6 +38,8 @@ def initialize_rag_resources():
 
     if faiss_index is not None:
         return
+
+    from app.services.hybrid_retrieval import load_search_resources
 
     print("Loading GridSense retrieval resources...")
 
@@ -231,7 +229,7 @@ Important:
 Return the JSON object required by the system instructions.
 """
 
-    response = groq_client.chat.completions.create(
+    response = get_groq_client().chat.completions.create(
 
         model=GROQ_MODEL,
 
@@ -439,12 +437,15 @@ def ask_knowledge(question: str):
             "Question cannot be empty."
         )
 
+    get_groq_client()
     if faiss_index is None:
         initialize_rag_resources()
 
     # -----------------------------------------------------
     # STEP 1: RETRIEVE RELEVANT CHUNKS
     # -----------------------------------------------------
+
+    from app.services.hybrid_retrieval import search_documents
 
     retrieval_results = search_documents(
 

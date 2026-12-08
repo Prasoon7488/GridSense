@@ -4,19 +4,20 @@ import { askKnowledge } from "../../api/knowledge";
 export function KnowledgeAssistant() {
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [answer, setAnswer] = useState<Awaited<ReturnType<typeof askKnowledge>> | null>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (pending || question.trim().length < 3) return;
     setPending(true);
-    setFailed(false);
+    setErrorMessage("");
     setAnswer(null);
     try {
       setAnswer(await askKnowledge(question.trim()));
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "The Knowledge service is unavailable.");
+
     } finally {
       setPending(false);
     }
@@ -30,13 +31,13 @@ export function KnowledgeAssistant() {
         value={question} readOnly={pending} onChange={event => {
           setQuestion(event.target.value);
           setAnswer(null);
-          setFailed(false);
+          setErrorMessage("");
         }} />
       <button disabled={pending || question.trim().length < 3}>Ask question</button>
     </form>
     <div aria-live="polite">
       {pending && <p>Searching the operating documents…</p>}
-      {failed && <p role="alert">The Knowledge service is unavailable. Please try again.</p>}
+      {errorMessage && <p role="alert">{errorMessage}</p>}
       {answer && <section><h2>{answer.refused ? "Insufficient evidence" : "Answer"}</h2>
         <p className="answer">{answer.answer}</p>
         {answer.reason && <p>{answer.reason}</p>}

@@ -5,6 +5,11 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from typing import Literal
+from uuid import UUID
+import psycopg
+from pydantic import BaseModel, ConfigDict, Field
+from fastapi import Header, Response
 from datetime import date
 from pathlib import Path
 from dotenv import load_dotenv
@@ -193,6 +198,69 @@ def get_metrics():
 # 9. Predict anomaly risk
 # =====================================
 
+def meter_features(previous, lag24, prediction_time):
+    lag_1_value = previous["value"]
+
+    lag_24_value = lag24["value"]
+
+    sanctioned_kw = previous["sanctioned_kw"]
+
+    # Consumption ratio
+
+    previous_ratio = np.nan
+
+    if (
+        pd.notna(sanctioned_kw)
+        and sanctioned_kw > 0
+        and pd.notna(lag_1_value)
+    ):
+
+        previous_ratio = (
+            lag_1_value / sanctioned_kw
+        )
+
+    # Missing reading indicator
+
+    previous_missing = int(
+        pd.isna(lag_1_value)
+    )
+
+    # =================================
+    # 10. Prepare model features
+    # =================================
+
+    return {
+
+        "lag_1": lag_1_value,
+
+        "lag_24": lag_24_value,
+
+        "previous_temp":
+            previous["temp"],
+
+        "previous_humidity":
+            previous["humidity_pct"],
+
+        "previous_feeder_load":
+            previous["feeder_load_kw"],
+
+        "previous_ratio":
+            previous_ratio,
+
+        "previous_missing":
+            previous_missing,
+
+        "sanctioned_kw":
+            sanctioned_kw,
+
+        "hour":
+            prediction_time.hour,
+
+        "day_of_week":
+            prediction_time.dayofweek
+    }
+
+
 @app.get("/predict")
 def predict(
 
@@ -268,66 +336,7 @@ def predict(
 
     lag24 = lag24_rows.iloc[-1]
 
-    lag_1_value = previous["value"]
-
-    lag_24_value = lag24["value"]
-
-    sanctioned_kw = previous["sanctioned_kw"]
-
-    # Consumption ratio
-
-    previous_ratio = np.nan
-
-    if (
-        pd.notna(sanctioned_kw)
-        and sanctioned_kw > 0
-        and pd.notna(lag_1_value)
-    ):
-
-        previous_ratio = (
-            lag_1_value / sanctioned_kw
-        )
-
-    # Missing reading indicator
-
-    previous_missing = int(
-        pd.isna(lag_1_value)
-    )
-
-    # =================================
-    # 10. Prepare model features
-    # =================================
-
-    record = {
-
-        "lag_1": lag_1_value,
-
-        "lag_24": lag_24_value,
-
-        "previous_temp":
-            previous["temp"],
-
-        "previous_humidity":
-            previous["humidity_pct"],
-
-        "previous_feeder_load":
-            previous["feeder_load_kw"],
-
-        "previous_ratio":
-            previous_ratio,
-
-        "previous_missing":
-            previous_missing,
-
-        "sanctioned_kw":
-            sanctioned_kw,
-
-        "hour":
-            prediction_time.hour,
-
-        "day_of_week":
-            prediction_time.dayofweek
-    }
+    record = meter_features(previous, lag24, prediction_time)
 
     X = pd.DataFrame([record])
 
@@ -414,3 +423,121 @@ def predict(
 
         "note": "Model risk score is not confirmed meter fraud"
     }
+
+
+meter_feeders = data[["meter_id", "feeder_id"]].drop_duplicates()
+feeder_ids = sorted(meter_feeders["feeder_id"].dropna().unique().tolist())
+
+
+@app.get("/api/v1/anomalies/feeders")
+def anomaly_feeders():
+    return {"feeders": feeder_ids, "latest_date": str(data.reading_ts.max().date())}
+
+
+@app.get("/api/v1/anomalies")
+def ranked_anomalies(feeder_id: str | None = None, top_k: int = Query(10, ge=1),
+                     since: date | None = Query(None, description="Local scoring date"),
+                     hour: int = Query(12, ge=0, le=23)):
+    scoring_date = since or data.reading_ts.max().date()
+    when = pd.Timestamp(scoring_date, tz=timezone) + pd.Timedelta(hours=hour)
+    roster = meter_feeders
+    if feeder_id is not None:
+        if feeder_id not in feeder_ids:
+            raise HTTPException(status_code=404, detail="Unknown feeder")
+        roster = roster[roster.feeder_id == feeder_id]
+    meters = roster.meter_id.unique()
+    previous = data[data.reading_ts == when - pd.Timedelta(hours=1)].set_index("meter_id")
+    day_before = data[data.reading_ts == when - pd.Timedelta(hours=24)].set_index("meter_id")
+    eligible = sorted(set(meters).intersection(previous.index, day_before.index))
+    version = model_path.stem
+    items = []
+    if eligible:
+        records = [meter_features(previous.loc[m], day_before.loc[m], when) for m in eligible]
+        frame = pd.DataFrame(records)[features].astype("float32")
+        scores = model.predict_proba(frame)[:, list(model.classes_).index(1)]
+        ordered = sorted(range(len(eligible)), key=lambda i: (-scores[i], eligible[i]))
+        for rank, i in enumerate(ordered[:top_k], 1):
+            meter = eligible[i]
+            value = records[i]["lag_1"]
+            reasons = ["Previous hour reading is missing"] if pd.isna(value) else [
+                f"Previous hour consumption: {value:.3f} kWh"]
+            yesterday = records[i]["lag_24"]
+            if pd.notna(yesterday):
+                reasons.append(f"Same hour yesterday: {yesterday:.3f} kWh")
+            items.append({"rank": rank, "meter_id": meter, "feeder_id": previous.loc[meter, "feeder_id"],
+                          "score": float(scores[i]), "reasons": reasons, "model_version": version,
+                          "scored_at": when.isoformat()})
+    return {"items": items, "model_version": version, "scored_at": when.isoformat(),
+            "eligible": len(eligible), "skipped": len(meters) - len(eligible)}
+
+
+class InspectionFeedback(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    outcome: Literal["confirmed", "false_positive", "no_issue", "access_denied"]
+    inspector: str = Field(min_length=1, max_length=120)
+    notes: str = Field(default="", max_length=2000)
+
+
+@app.post("/api/v1/anomalies/{meter_id}/feedback", status_code=201)
+def record_feedback(meter_id: str, feedback: InspectionFeedback, response: Response,
+                    idempotency_key: UUID = Header(alias="Idempotency-Key")):
+    if not meter_feeders.meter_id.eq(meter_id).any():
+        raise HTTPException(404, "Unknown meter")
+    inspection_id = f"UI-{idempotency_key}"
+    try:
+        with psycopg.connect(host=os.getenv("GRIDSENSE_DB_HOST", "127.0.0.1"),
+                             port=os.getenv("GRIDSENSE_DB_PORT", "5432"),
+                             dbname="gridsense", user="gs_anomaly",
+                             password=os.getenv("DB_ANOMALY_PASSWORD"), connect_timeout=5) as db:
+            row = db.execute("""
+                INSERT INTO inspection_labels (inspection_id, meter_id, inspected_on, outcome, inspector)
+                VALUES (%s, %s, (now() AT TIME ZONE 'Asia/Kolkata')::date, %s, %s)
+                ON CONFLICT (inspection_id) DO NOTHING RETURNING inspection_id
+            """, (inspection_id, meter_id, feedback.outcome, feedback.inspector)).fetchone()
+            if row:
+                if feedback.notes:
+                    db.execute("INSERT INTO inspection_feedback_notes VALUES (%s, %s)",
+                               (inspection_id, feedback.notes))
+            else:
+                saved = db.execute("""
+                    SELECT meter_id, outcome, inspector, coalesce(notes, '')
+                    FROM inspection_labels LEFT JOIN inspection_feedback_notes USING (inspection_id)
+                    WHERE inspection_id = %s
+                """, (inspection_id,)).fetchone()
+                if saved != (meter_id, feedback.outcome, feedback.inspector, feedback.notes):
+                    raise HTTPException(409, "This submission ID already has different feedback")
+                response.status_code = 200
+    except psycopg.Error:
+        raise HTTPException(503, "Inspection storage unavailable. Retry the same submission.") from None
+    return {"inspection_id": inspection_id, "status": "recorded"}
+
+
+@app.get("/api/v1/anomalies/{meter_id}")
+def meter_detail(meter_id: str, since: date, hour: int = Query(12, ge=0, le=23)):
+    end = pd.Timestamp(since, tz=timezone) + pd.Timedelta(hours=hour)
+    sample = data[data.reading_ts.between(end - pd.Timedelta(hours=24), end, inclusive="left")]
+    history = sample[sample.meter_id == meter_id]
+    if history.empty:
+        raise HTTPException(404, "No readings in this meter's selected window")
+    latest = history.iloc[-1]
+    peers = sample[(sample.feeder_id == latest.feeder_id) & (sample.category == latest.category)
+                   & (sample.meter_id != meter_id)]
+    band = peers.groupby("reading_ts").value.quantile([0.1, 0.9]).unstack() if not peers.empty else pd.DataFrame()
+    points = []
+    for row in history.itertuples():
+        limits = band.loc[row.reading_ts].tolist() if row.reading_ts in band.index else [None,None]
+        points.append({"time":row.reading_ts.isoformat(), "kwh":None if pd.isna(row.value) else row.value,
+                       "peer_band":[None if pd.isna(v) else v for v in limits]})
+    return {"meter_id":meter_id,"feeder_id":latest.feeder_id,"category":latest.category,
+            "points":points,"model_version":model_path.stem}
+
+
+@app.get("/api/v1/anomalies/analysis/{feeder_id}")
+def anomaly_analysis(feeder_id: str, since: date, hour: int = Query(12, ge=0, le=23)):
+    from services.ml.overview import overview
+    if feeder_id not in feeder_ids:
+        raise HTTPException(404, "Unknown feeder")
+    when = pd.Timestamp(since, tz=timezone) + pd.Timedelta(hours=hour)
+    labels = pd.read_csv(root / "data/gold/inspection_labels.csv")
+    items = overview(data, feeder_id, when, labels)
+    return {"items":items,"scored_at":when.isoformat(),"model_version":"peer-inspection-v1"}

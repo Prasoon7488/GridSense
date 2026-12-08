@@ -14,7 +14,8 @@ faiss-cpu
 rank-bm25
 
 # LLM provider
-google-genai
+groq
+python-dotenv
 
 # HTTP communication
 httpx

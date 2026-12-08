@@ -12,6 +12,7 @@ from app.schemas.knowledge import (
     AskResponse
 )
 
+from app.core.groq_client import MissingGroqKey
 from app.services.rag_service import ask_knowledge
 
 
@@ -48,6 +49,11 @@ def ask(request: AskRequest):
         )
 
         return AskResponse(**result)
+
+    except MissingGroqKey as error:
+        raise HTTPException(status_code=503, detail={
+            "code": "MISSING_GROQ_KEY", "message": str(error)
+        }) from error
 
     except ValueError as error:
 
