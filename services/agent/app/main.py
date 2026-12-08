@@ -262,7 +262,19 @@ def triage_events(complaint: Complaint):
 @app.get("/api/v1/runs")
 def runs(status:str|None=None):
     with connect() as db:
-        return {"items":db.execute("select run_id,status,priority_score from agent_runs where (%s::text is null or status=%s) order by created_at desc limit 100",(status,status)).fetchall()}
+        items = db.execute("""
+            select count(*) over () as matching_count, r.run_id, r.status, r.priority_score, r.complaint_id,
+                   left(coalesce(r.plan #>> '{complaint,text}', r.plan->>'summary'), 160) as complaint_summary,
+                   m.feeder_id
+            from agent_runs r
+            left join meters m on m.meter_id = (r.plan #>> '{complaint,consumer_ref}')
+            where (%s::text is null or r.status=%s)
+            order by r.created_at desc, r.run_id limit 100
+        """,(status,status)).fetchall()
+        total = items[0]["matching_count"] if items else 0
+        for row in items:
+            del row["matching_count"]
+        return {"items":items, "total":total}
 
 
 @app.get("/api/v1/runs/{run_id}")

@@ -1,4 +1,5 @@
 import { usePermission } from "../../app/permissions";
+import { confirmDecision, saveDecision } from "./decision";
 import { apiFetch } from "../../api/exchanges";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -7,6 +8,7 @@ type Run = { ticket?: { ticket_id:string; approved_by:string; status:string } | 
 type RunSummary = Pick<Run, "run_id" | "status" | "priority_score">;
 
 export function OperationsConsole() {
+  const pendingOnly = new URLSearchParams(window.location.search).get("status") === "pending_approval";
   const canTriage = usePermission("triage");
   const canApprove = usePermission("approve");
   const [text, setText] = useState("");
@@ -23,22 +25,26 @@ export function OperationsConsole() {
   const [historyError, setHistoryError] = useState(false);
   useEffect(() => {
     let active = true;
-    apiFetch("/api/v1/runs").then(async response => {
+    apiFetch(pendingOnly ? "/api/v1/runs?status=pending_approval" : "/api/v1/runs").then(async response => {
       if (!response.ok) throw Error();
       const data = await response.json();
       if (active) { setHistory(data.items); setHistoryError(false); }
     }).catch(() => { if (active) setHistoryError(true); });
     return () => { active = false; };
-  }, [run]);
+  }, [run,pendingOnly]);
   async function inspect(id: string) {
     setBusy(true); setError("");
     try {
-      const response = await apiFetch("/api/v1/runs/" + id);
+      const response = await apiFetch("/api/v1/runs/" + encodeURIComponent(id));
       if (!response.ok) throw Error();
       setRun(await response.json());
     } catch { setError("Could not open this run."); }
     finally { setBusy(false); }
   }
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("run");
+    if (id) void inspect(id);
+  }, []);
   async function triage(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError(""); setRun(null);
     setUpdates([]);
@@ -68,16 +74,16 @@ export function OperationsConsole() {
     finally {setBusy(false);}
   }
   async function decide(decision: "approve" | "reject") {
-    if (!run || !window.confirm(`${decision === "approve" ? "Approve" : "Reject"} this proposed plan?`)) return;
+    if (!run || !confirmDecision(run.run_id, decision)) return;
     setBusy(true);
-    try { const response = await apiFetch(`/api/v1/runs/${run.run_id}/approve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ decision }) }); if (!response.ok) throw Error((await response.json()).detail || "Decision failed"); setRun(await response.json()); setError(""); }
+    try { setRun(await saveDecision(run.run_id, decision)); setError(""); }
     catch (error) { setError(error instanceof Error ? error.message : "Could not save the decision."); } finally { setBusy(false); }
   }
   return <div className="operations">
     <div className="ops-metrics">
       <article><span>Inbox complaints</span><strong>{complaints.length}</strong></article>
       <article><span>Awaiting review in recent runs</span><strong>{historyError ? "—" : history.filter(r => r.status === "pending_approval").length}</strong></article>
-      <article><span>Escalated in recent runs</span><strong>{historyError ? "—" : history.filter(r => r.status === "escalated").length}</strong></article>
+      {!pendingOnly && <article><span>Escalated in recent runs</span><strong>{historyError ? "—" : history.filter(r => r.status === "escalated").length}</strong></article>}
     </div>
     {error && <p role="alert">{error}</p>}
     <div className="ops-grid"><div>
@@ -90,7 +96,7 @@ export function OperationsConsole() {
         <label>Complaint text<textarea readOnly={Boolean(selected)} required minLength={3} rows={3} value={text} onChange={e => setText(e.target.value)} /></label>
         <button disabled={!canTriage || busy || !text.trim()}>Triage complaint</button>
       </form>
-      <section><h2>Recent runs</h2>{historyError ? <p>Run history unavailable.</p> : !history.length ? <p>No runs loaded.</p> :
+      <section><h2>{pendingOnly ? "Awaiting approval" : "Recent runs"}</h2>{pendingOnly && <a href="/operations">Show all recent runs</a>}{historyError ? <p>Run history unavailable.</p> : !history.length ? <p>{pendingOnly ? "No runs awaiting approval." : "No runs loaded."}</p> :
         <ul className="run-list">{history.map(r => <li key={r.run_id}><button disabled={busy} onClick={() => inspect(r.run_id)}>
           <code>{r.run_id.slice(0,8)}</code><span>{r.status.replaceAll("_"," ")}</span><b>{r.status==="escalated" ? "Review" : r.priority_score}</b></button></li>)}</ul>}</section>
     </div><section className="ops-detail" aria-live="polite"><h2>Run review</h2>
