@@ -88,7 +88,7 @@ def extract_complaint(complaint_text: str):
 
     last_error = None
 
-    for attempt in range(2):
+    for attempt in range(3):
 
         messages = [
             {
@@ -118,6 +118,7 @@ def extract_complaint(complaint_text: str):
         response = client.chat.completions.create(
             model=GROQ_MODEL,
             messages=messages,
+            response_format={"type": "json_object"},
             temperature=0
         )
 
@@ -132,10 +133,10 @@ def extract_complaint(complaint_text: str):
 
             return validated
 
-        except (json.JSONDecodeError, ValidationError) as exc:
+        except (json.JSONDecodeError, ValidationError, TypeError) as exc:
             last_error = exc
 
     raise RuntimeError(
-        "Complaint extraction failed after two attempts. "
+        "Complaint extraction failed after three attempts. "
         "Escalate for manual triage."
     )

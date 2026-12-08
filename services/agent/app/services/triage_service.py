@@ -90,9 +90,9 @@ def gather_triage_evidence(complaint, extraction, request_id):
         "success": False, "available": False, "service": "forecast",
         "error": "Feeder could not be identified.", "degraded": True,
     }
-    anomaly = get_anomaly_flags(meter_id=meter_id) if meter_id else {
+    anomaly = get_anomaly_flags(meter_id=meter_id, feeder_id=feeder_id) if (meter_id or feeder_id) else {
         "success": False, "available": False, "service": "anomaly",
-        "error": "No meter reference is available.", "degraded": True,
+        "error": "No feeder or meter reference is available.", "degraded": True,
     }
 
     knowledge = ask_knowledge(

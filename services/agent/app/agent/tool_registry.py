@@ -240,14 +240,17 @@ GROQ_TOOLS = [
         "function": {
             "name": "get_anomaly_flags",
             "description": (
-                "Get one meter's anomaly risk from the ML API. "
-                "A meter ID is required. An anomaly is not proof of theft or wrongdoing."
+                "Get anomaly-risk predictions for one meter or a sample of meters on a feeder. "
+                "Feeder predictions are sampled, and anomaly risk is not proof of wrongdoing."
             ),
             "parameters": {
                 "type": "object",
                 "properties": {
+                    "feeder_id": {
+                        "type": ["string", "null"]
+                    },
                     "meter_id": {
-                        "type": "string"
+                        "type": ["string", "null"]
                     },
                     "top_k": {
                         "type": "integer",
@@ -265,7 +268,7 @@ GROQ_TOOLS = [
                         "maximum": 23
                     }
                 },
-                "required": ["meter_id"],
+                "required": [],
                 "additionalProperties": False
             }
         }

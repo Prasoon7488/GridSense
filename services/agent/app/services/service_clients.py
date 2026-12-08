@@ -77,14 +77,15 @@ def get_forecast(
 
 def get_anomaly_flags(
     meter_id: Optional[str] = None,
+    feeder_id: Optional[str] = None,
     top_k: int = 10,
     prediction_date: Optional[str] = None,
     hour: Optional[int] = None,
 ) -> dict:
-    """Call the running ML API's GET /predict endpoint for one meter."""
-    if not meter_id:
+    """Use the ML API's per-meter endpoint for a meter or feeder sample."""
+    if not meter_id and not feeder_id:
         return service_error(
-            "anomaly", ValueError("meter_id is required by the anomaly API")
+            "anomaly", ValueError("meter_id or feeder_id is required")
         )
     if not 1 <= top_k <= 100:
         return service_error("anomaly", ValueError("top_k must be between 1 and 100"))
@@ -92,26 +93,72 @@ def get_anomaly_flags(
         return service_error("anomaly", ValueError("hour must be between 0 and 23"))
 
     try:
-        if prediction_date is None:
-            dates = _get_json(
-                f"{ANOMALY_SERVICE_URL}/dates", {"meter_id": meter_id}
-            )
-            last_reading = datetime.fromisoformat(
-                dates["historical_end"].replace("Z", "+00:00")
-            )
-            next_hour = last_reading + timedelta(hours=1)
-            prediction_date = next_hour.date().isoformat()
-            if hour is None:
-                hour = next_hour.hour
+        if meter_id:
+            meter_ids = [meter_id]
+        else:
+            from app.repositories.csv_repository import repository
 
-        data = _get_json(
-            f"{ANOMALY_SERVICE_URL}/predict",
-            {
-                "meter_id": meter_id,
-                "prediction_date": prediction_date,
-                "hour": 12 if hour is None else hour,
-            },
+            meters = repository.get_all("meters")
+            feeder_meters = meters.loc[
+                meters["feeder_id"].astype(str) == str(feeder_id), "meter_id"
+            ].astype(str)
+            meter_ids = feeder_meters.drop_duplicates().head(top_k).tolist()
+            if not meter_ids:
+                return service_error(
+                    "anomaly", ValueError(f"No meters found for feeder {feeder_id}")
+                )
+
+        predictions = []
+        failures = []
+        for current_meter in meter_ids:
+            try:
+                current_date = prediction_date
+                current_hour = hour
+                if current_date is None:
+                    dates = _get_json(
+                        f"{ANOMALY_SERVICE_URL}/dates",
+                        {"meter_id": current_meter},
+                    )
+                    last_reading = datetime.fromisoformat(
+                        dates["historical_end"].replace("Z", "+00:00")
+                    )
+                    next_hour = last_reading + timedelta(hours=1)
+                    current_date = next_hour.date().isoformat()
+                    if current_hour is None:
+                        current_hour = next_hour.hour
+
+                prediction = _get_json(
+                    f"{ANOMALY_SERVICE_URL}/predict",
+                    {
+                        "meter_id": current_meter,
+                        "prediction_date": current_date,
+                        "hour": 12 if current_hour is None else current_hour,
+                    },
+                )
+                predictions.append(prediction)
+            except (httpx.HTTPError, ValueError, KeyError) as error:
+                failures.append({"meter_id": current_meter, "error": str(error)})
+
+        if not predictions:
+            return service_error(
+                "anomaly", RuntimeError(f"No meter predictions succeeded: {failures[:3]}")
+            )
+
+        predictions.sort(
+            key=lambda item: float(item.get("anomaly_score", 0)), reverse=True
         )
+        data = predictions[0] if meter_id else {
+            "feeder_id": feeder_id,
+            "sampled_meter_count": len(meter_ids),
+            "scored_meter_count": len(predictions),
+            "anomaly_count": sum(bool(item.get("anomaly")) for item in predictions),
+            "predictions": predictions,
+            "failed_meter_count": len(failures),
+            "note": (
+                "Predictions are per-meter model risk scores, not proof of fraud. "
+                "A feeder result is only the sampled meter set."
+            ),
+        }
         return {
             "success": True,
             "available": True,
