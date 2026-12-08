@@ -18,6 +18,7 @@ class AskRequest(BaseModel):
 class Citation(BaseModel):
 
     document: str
+    version: Optional[str] = None
 
     section: str
 

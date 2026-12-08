@@ -12,3 +12,10 @@ One application, one panel per squad. React with TypeScript (strict), built with
 
 Shared pieces (`src/api/` typed client, `src/shared/` components) are owned by Platform, and any squad may propose changes by pull request.
 Read Section 7 of the brief. Every view must handle loading, error, empty and degraded states.
+
+## Run the Knowledge panel
+
+Start the configured Knowledge API, then run `npm ci` and `npm run dev` from `console/`.
+The development server forwards `/api/v1/ask` to `http://127.0.0.1:8000`.
+Set the server-side `KNOWLEDGE_API_URL` to use a different service address.
+For deployment, route that same path through the gateway. Keep provider credentials on the Knowledge service.
