@@ -16,10 +16,13 @@ router = APIRouter(tags=["Agent Runs"])
 def get_all_runs(
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
+    status: str | None = Query(default=None, max_length=40),
 ):
+    runs = list_runs(limit=limit, offset=offset, status=status)
     return {
         "success": True,
-        "runs": list_runs(limit=limit, offset=offset),
+        "items": runs,
+        "runs": runs,
     }
 
 

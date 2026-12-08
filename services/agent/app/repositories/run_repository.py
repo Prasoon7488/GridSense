@@ -10,14 +10,27 @@ from dotenv import load_dotenv
 
 AGENT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(AGENT_ROOT / ".env")
+load_dotenv(AGENT_ROOT.parents[1] / ".env")
 
 
 def get_connection():
     database_url = os.getenv("DATABASE_URL")
-    if not database_url:
-        raise RuntimeError("DATABASE_URL is required for the agent service")
+    if database_url:
+        return psycopg.connect(database_url, row_factory=dict_row)
 
-    return psycopg.connect(database_url, row_factory=dict_row)
+    password = os.getenv("DB_AGENT_PASSWORD")
+    if not password:
+        raise RuntimeError(
+            "Set DATABASE_URL or DB_AGENT_PASSWORD for PostgreSQL access"
+        )
+    return psycopg.connect(
+        dbname=os.getenv("PGDATABASE", "gridsense"),
+        user=os.getenv("PGUSER", "gs_agent"),
+        password=password,
+        host=os.getenv("PGHOST", "127.0.0.1"),
+        port=os.getenv("PGPORT", "5432"),
+        row_factory=dict_row,
+    )
 
 
 def initialize_database():
@@ -122,20 +135,25 @@ def get_run(run_id: str) -> dict | None:
     return _run_from_row(row, audits)
 
 
-def list_runs(limit: int = 50, offset: int = 0) -> list[dict]:
+def list_runs(
+    limit: int = 50,
+    offset: int = 0,
+    status: str | None = None,
+) -> list[dict]:
     with get_connection() as connection:
-        rows = connection.execute(
-            """
+        query = """
             SELECT r.run_id, r.status, r.created_at,
                    COALESCE(MAX(s.ts), r.created_at) AS updated_at
             FROM agent_runs r
             LEFT JOIN agent_steps s ON s.run_id = r.run_id
-            GROUP BY r.run_id
-            ORDER BY r.created_at DESC
-            LIMIT %s OFFSET %s
-            """,
-            (limit, offset),
-        ).fetchall()
+        """
+        params = []
+        if status:
+            query += " WHERE r.status = %s"
+            params.append(status)
+        query += " GROUP BY r.run_id ORDER BY r.created_at DESC LIMIT %s OFFSET %s"
+        params.extend((limit, offset))
+        rows = connection.execute(query, params).fetchall()
     return [dict(row) for row in rows]
 
 

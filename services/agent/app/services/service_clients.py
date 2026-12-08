@@ -1,217 +1,153 @@
-
+from datetime import datetime, timedelta
 from typing import Optional
 
 import httpx
 
 from app.core.config import (
-    FORECAST_SERVICE_URL,
     ANOMALY_SERVICE_URL,
-    KNOWLEDGE_SERVICE_URL,
+    FORECAST_SERVICE_URL,
     GRID_SENSE_SERVICE_TOKEN,
-    SERVICE_TIMEOUT_SECONDS
+    KNOWLEDGE_SERVICE_URL,
+    SERVICE_TIMEOUT_SECONDS,
 )
 
 
 def get_headers() -> dict:
-    """
-    Create headers for authenticated GridSense service requests.
-    """
-
-    headers = {
-        "Accept": "application/json"
-    }
-
+    headers = {"Accept": "application/json"}
     if GRID_SENSE_SERVICE_TOKEN:
-        headers["Authorization"] = (
-            f"Bearer {GRID_SENSE_SERVICE_TOKEN}"
-        )
-
+        headers["Authorization"] = f"Bearer {GRID_SENSE_SERVICE_TOKEN}"
     return headers
 
 
 def service_error(service_name: str, error: Exception) -> dict:
-    """
-    Standard degraded response when another service is unavailable.
-    """
-
     return {
         "success": False,
         "available": False,
         "service": service_name,
         "error": str(error),
-        "degraded": True
+        "degraded": True,
     }
+
+
+def _get_json(url: str, params: Optional[dict] = None) -> dict:
+    response = httpx.get(
+        url,
+        params=params,
+        headers=get_headers(),
+        timeout=SERVICE_TIMEOUT_SECONDS,
+    )
+    response.raise_for_status()
+    return response.json()
 
 
 def get_forecast(
     feeder_id: str,
-    horizon: int = 24
+    horizon: int = 24,
+    forecast_date: Optional[str] = None,
 ) -> dict:
-    """
-    Fetch hourly feeder demand forecast.
-
-    Contract:
-    GET /api/v1/forecast/{feeder_id}?horizon=24
-    """
-
-    if not GRID_SENSE_SERVICE_TOKEN:
+    """Call the running DL API's GET /forecast query endpoint."""
+    if not feeder_id:
+        return service_error("forecast", ValueError("feeder_id is required"))
+    if horizon != 24:
         return service_error(
-            "forecast",
-            RuntimeError("GridSense service JWT is not configured")
+            "forecast", ValueError("The configured forecasting model returns 24 hours")
         )
-
-    if not 1 <= horizon <= 168:
-        return service_error(
-            "forecast",
-            ValueError("horizon must be between 1 and 168")
-        )
-
-    url = (
-        f"{FORECAST_SERVICE_URL}/api/v1/forecast/"
-        f"{feeder_id}"
-    )
 
     try:
-        response = httpx.get(
-            url,
-            params={"horizon": horizon},
-            headers=get_headers(),
-            timeout=SERVICE_TIMEOUT_SECONDS
+        if not forecast_date:
+            dates = _get_json(
+                f"{FORECAST_SERVICE_URL}/dates", {"feeder_id": feeder_id}
+            )
+            forecast_date = dates["latest_possible_forecast_date"]
+
+        data = _get_json(
+            f"{FORECAST_SERVICE_URL}/forecast",
+            {"feeder_id": feeder_id, "forecast_date": forecast_date},
         )
-
-        response.raise_for_status()
-
-        data = response.json()
-
         return {
             "success": True,
             "available": True,
             "service": "forecast",
             "data": data,
-            "degraded": False
+            "degraded": False,
         }
-
-    except (httpx.HTTPError, ValueError) as error:
+    except (httpx.HTTPError, ValueError, KeyError) as error:
         return service_error("forecast", error)
 
 
 def get_anomaly_flags(
-    feeder_id: Optional[str] = None,
+    meter_id: Optional[str] = None,
     top_k: int = 10,
-    since: Optional[str] = None
+    prediction_date: Optional[str] = None,
+    hour: Optional[int] = None,
 ) -> dict:
-    """
-    Fetch ranked suspicious meters.
-
-    Contract:
-    GET /api/v1/anomalies?feeder_id=...&top_k=...&since=...
-    """
-
-    if not GRID_SENSE_SERVICE_TOKEN:
+    """Call the running ML API's GET /predict endpoint for one meter."""
+    if not meter_id:
         return service_error(
-            "anomaly",
-            RuntimeError("GridSense service JWT is not configured")
+            "anomaly", ValueError("meter_id is required by the anomaly API")
         )
-
     if not 1 <= top_k <= 100:
-        return service_error(
-            "anomaly",
-            ValueError("top_k must be between 1 and 100")
-        )
-
-    params = {
-        "top_k": top_k
-    }
-
-    if feeder_id:
-        params["feeder_id"] = feeder_id
-
-    if since:
-        params["since"] = since
-
-    url = f"{ANOMALY_SERVICE_URL}/api/v1/anomalies"
+        return service_error("anomaly", ValueError("top_k must be between 1 and 100"))
+    if hour is not None and not 0 <= hour <= 23:
+        return service_error("anomaly", ValueError("hour must be between 0 and 23"))
 
     try:
-        response = httpx.get(
-            url,
-            params=params,
-            headers=get_headers(),
-            timeout=SERVICE_TIMEOUT_SECONDS
+        if prediction_date is None:
+            dates = _get_json(
+                f"{ANOMALY_SERVICE_URL}/dates", {"meter_id": meter_id}
+            )
+            last_reading = datetime.fromisoformat(
+                dates["historical_end"].replace("Z", "+00:00")
+            )
+            next_hour = last_reading + timedelta(hours=1)
+            prediction_date = next_hour.date().isoformat()
+            if hour is None:
+                hour = next_hour.hour
+
+        data = _get_json(
+            f"{ANOMALY_SERVICE_URL}/predict",
+            {
+                "meter_id": meter_id,
+                "prediction_date": prediction_date,
+                "hour": 12 if hour is None else hour,
+            },
         )
-
-        response.raise_for_status()
-
-        data = response.json()
-
         return {
             "success": True,
             "available": True,
             "service": "anomaly",
             "data": data,
-            "degraded": False
+            "degraded": False,
         }
-
-    except (httpx.HTTPError, ValueError) as error:
+    except (httpx.HTTPError, ValueError, KeyError) as error:
         return service_error("anomaly", error)
 
 
-def ask_knowledge(
-    question: str,
-    filters: Optional[dict] = None
-) -> dict:
-    """
-    Ask the Knowledge/RAG service for a cited answer.
-
-    Contract:
-    POST /api/v1/ask
-
-    Request:
-    {
-        "question": "...",
-        "filters": {}
-    }
-    """
-
-    if not GRID_SENSE_SERVICE_TOKEN:
-        return service_error(
-            "knowledge",
-            RuntimeError("GridSense service JWT is not configured")
-        )
-
+def ask_knowledge(question: str, filters: Optional[dict] = None) -> dict:
+    """Ask the Knowledge API for an answer with citations."""
     if not question or not question.strip():
+        return service_error("knowledge", ValueError("Question cannot be empty"))
+    if filters:
         return service_error(
-            "knowledge",
-            ValueError("Question cannot be empty")
+            "knowledge", ValueError("The running Knowledge API does not support filters")
         )
-
-    url = f"{KNOWLEDGE_SERVICE_URL}/api/v1/ask"
-
-    payload = {
-        "question": question.strip(),
-        "filters": filters or {}
-    }
 
     try:
         response = httpx.post(
-            url,
-            json=payload,
+            f"{KNOWLEDGE_SERVICE_URL}/api/v1/ask",
+            json={"question": question.strip(), "filters": {}},
             headers=get_headers(),
-            timeout=SERVICE_TIMEOUT_SECONDS
+            timeout=SERVICE_TIMEOUT_SECONDS,
         )
-
         response.raise_for_status()
-
         data = response.json()
-
-        # Never silently treat a refusal as a successful answer.
         return {
-            "success": True,
+            "success": not bool(data.get("refused", False)),
             "available": True,
             "service": "knowledge",
             "data": data,
             "refused": bool(data.get("refused", False)),
-            "degraded": False
+            "degraded": False,
         }
-
     except (httpx.HTTPError, ValueError) as error:
         return service_error("knowledge", error)

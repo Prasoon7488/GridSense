@@ -2,19 +2,7 @@
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field
-
-from pydantic import model_validator
-
-# Add this method inside ComplaintExtraction:
-
-@model_validator(mode="after")
-def enforce_hazard_review(self):
-    if self.safety_hazard:
-        self.requires_human_review = True
-    return self
-
-
+from pydantic import BaseModel, Field, model_validator
 
 class ComplaintCategory(str, Enum):
 
@@ -64,3 +52,9 @@ class ComplaintExtraction(BaseModel):
         min_length=1,
         max_length=500
     )
+
+    @model_validator(mode="after")
+    def enforce_hazard_review(self):
+        if self.safety_hazard:
+            self.requires_human_review = True
+        return self

@@ -95,7 +95,7 @@ def get_feeder_status(
             "error": f"Feeder {feeder_id} was not found"
         }
 
-    outages = repository.get_all("outage_events").copy()
+    outages = repository.get_all("outages").copy()
 
     if outages.empty:
         return {

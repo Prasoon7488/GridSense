@@ -103,7 +103,8 @@ def build_operational_plan(
         status = "escalation_required"
     else:
         feeder_status = evidence.get("feeder_status", {})
-        zone = feeder_status.get("zone")
+        feeder_data = (feeder_status.get("data") or {}).get("feeder", {})
+        zone = feeder_data.get("zone") or feeder_status.get("zone")
 
         crew_recommendation = recommend_crew(
             crews=crew_records,
@@ -127,23 +128,25 @@ def build_operational_plan(
 
     evidence_gaps = []
 
-    if not feeder_status.get("success", False):
-        evidence_gaps.append("Feeder status could not be verified.")
+    outage_categories = {"no_supply", "partial_supply", "voltage_problem"}
+    meter_categories = {"meter", "billing"}
 
-    if not forecast.get("success", False):
-        evidence_gaps.append("Forecast service unavailable or unverified.")
+    if not safety_hazard:
+        if not feeder_status.get("success", False):
+            evidence_gaps.append("Feeder status could not be verified.")
+        if category in outage_categories and not forecast.get("success", False):
+            evidence_gaps.append("Forecast service unavailable or unverified.")
+        if category in meter_categories and not anomalies.get("success", False):
+            evidence_gaps.append("Anomaly service unavailable or unverified.")
+        if not knowledge.get("success", False):
+            evidence_gaps.append("Current operating procedure could not be verified.")
+        if not feeder_id:
+            evidence_gaps.append("Feeder ID is not confirmed.")
+        if not crew_recommendation["recommended"]:
+            evidence_gaps.append("No matching crew recommendation is available.")
 
-    if not anomalies.get("success", False):
-        evidence_gaps.append("Anomaly service unavailable or unverified.")
-
-    if not knowledge.get("success", False):
-        evidence_gaps.append("Current operating procedure could not be verified.")
-
-    if not feeder_id:
-        evidence_gaps.append("Feeder ID is not confirmed.")
-
-    if not crew_recommendation["recommended"] and not safety_hazard:
-        evidence_gaps.append("No matching crew recommendation is available.")
+    if evidence_gaps and not safety_hazard:
+        status = "needs_information"
 
     ticket = {
         "ticket_id": None,

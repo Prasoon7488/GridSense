@@ -220,9 +220,12 @@ GROQ_TOOLS = [
                     },
                     "horizon": {
                         "type": "integer",
-                        "minimum": 1,
-                        "maximum": 168,
+                        "enum": [24],
                         "default": 24
+                    },
+                    "forecast_date": {
+                        "type": ["string", "null"],
+                        "description": "Optional YYYY-MM-DD; otherwise the API's latest supported date is used."
                     }
                 },
                 "required": ["feeder_id"],
@@ -237,14 +240,14 @@ GROQ_TOOLS = [
         "function": {
             "name": "get_anomaly_flags",
             "description": (
-                "Get ranked suspicious meter readings for a feeder. "
-                "An anomaly is not proof of theft or wrongdoing."
+                "Get one meter's anomaly risk from the ML API. "
+                "A meter ID is required. An anomaly is not proof of theft or wrongdoing."
             ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "feeder_id": {
-                        "type": ["string", "null"]
+                    "meter_id": {
+                        "type": "string"
                     },
                     "top_k": {
                         "type": "integer",
@@ -252,12 +255,17 @@ GROQ_TOOLS = [
                         "maximum": 100,
                         "default": 10
                     },
-                    "since": {
+                    "prediction_date": {
                         "type": ["string", "null"],
-                        "description": "Optional ISO date."
+                        "description": "Optional YYYY-MM-DD; otherwise uses the latest supported reading."
+                    },
+                    "hour": {
+                        "type": ["integer", "null"],
+                        "minimum": 0,
+                        "maximum": 23
                     }
                 },
-                "required": [],
+                "required": ["meter_id"],
                 "additionalProperties": False
             }
         }

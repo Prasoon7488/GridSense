@@ -12,6 +12,9 @@ Turn free-text outage complaints into prioritised, evidence-backed plans that a 
 ## Database
 Run the repository PostgreSQL migrations and configure `DATABASE_URL` for the `gs_agent` role, for example `postgresql://gs_agent:<password>@localhost:5432/gridsense`. The service stores runs in `agent_runs` and audit events in `agent_steps`; the schema is managed by `infra/postgres`, not by the service at startup.
 
+## Run locally
+Install `requirements.txt`, set `DB_AGENT_PASSWORD` (or `DATABASE_URL`) and `GROQ_API_KEY` in the repository `.env`, then start the service from this directory with `uvicorn app.main:app --host 127.0.0.1 --port 8000`. By default, it calls the anomaly API at `http://127.0.0.1:8001`, the forecast API at `http://127.0.0.1:8002`, and the Knowledge API at `http://127.0.0.1:8003`. These URLs can be overridden with the matching `*_SERVICE_URL` variables. A missing Groq key produces a safe manual-review fallback; PostgreSQL and the local reference CSV files are required for readiness.
+
 ## Endpoints you must expose
 (Starter specification: `contracts/api/agent.yaml`. Every service also exposes `/health`, `/ready` and `/model-info`.)
 - `POST /api/v1/triage`

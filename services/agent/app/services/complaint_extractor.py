@@ -8,7 +8,7 @@ from app.core.config import GROQ_API_KEY, GROQ_MODEL
 from app.schemas.complaint import ComplaintExtraction
 
 
-client = Groq(api_key=GROQ_API_KEY)
+client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 
 SYSTEM_PROMPT = """
@@ -83,6 +83,8 @@ def extract_complaint(complaint_text: str):
 
     if not complaint_text or not complaint_text.strip():
         raise ValueError("Complaint text cannot be empty")
+    if client is None:
+        raise RuntimeError("GROQ_API_KEY is not configured")
 
     last_error = None
 

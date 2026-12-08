@@ -1,16 +1,19 @@
 
 from typing import Literal, Optional
-from pydantic import BaseModel, Field, model_validator
+from pydantic import AliasChoices, BaseModel, Field, model_validator
 
 
 class ApprovalRequest(BaseModel):
-    action: Literal["approve", "reject", "edit"]
+    action: Literal["approve", "reject", "edit"] = Field(
+        validation_alias=AliasChoices("action", "decision")
+    )
 
     approved_by: str = Field(min_length=2, max_length=100)
 
     reason: Optional[str] = Field(
         default=None,
         max_length=1000,
+        validation_alias=AliasChoices("reason", "notes"),
     )
 
     edits: Optional[dict] = None

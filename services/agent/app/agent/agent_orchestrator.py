@@ -10,7 +10,7 @@ from app.agent.tool_registry import (
 )
 
 
-client = Groq(api_key=GROQ_API_KEY)
+client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 MAX_STEPS = 5
 
@@ -58,6 +58,8 @@ def execute_tool(tool_name, arguments):
 
 
 def run_agent(complaint, context=None):
+    if client is None:
+        raise RuntimeError("GROQ_API_KEY is not configured")
 
     messages = [
         {
