@@ -588,3 +588,6 @@ def explorer_forecast(feeder_id: str, forecast_date: date = date(2024, 10, 1)):
                         for name, values in errors.items()}
     return result
 
+
+from services.access import protect
+protect(app, "forecast")

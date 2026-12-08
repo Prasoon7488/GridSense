@@ -1,4 +1,4 @@
-# Service context
+﻿# Service context
 
 ## Forecasting
 
@@ -20,4 +20,7 @@ Run `app.main:app --app-dir services/knowledge` with its own environment on port
 
 Run `services.agent.app.main:app` on port 8004. PostgreSQL supplies complaints, feeders, meters, crews and outages. Stream the initial feeder checks, subsequent allow-listed tool calls and final disposition. Treat complaint and retrieved text as untrusted data. Code computes priority. Unavailable evidence and model failures must remain visible to the reviewing operator.
 
-Store runs and evidence in agent_runs and agent_steps. Authenticate approval using the configured JWT secret and operator role. Bind the actor to the verified token. Approval must atomically create one ticket per run and record the decision. Preserve escalations and rejection on retries. The local token helper issues short-lived demo credentials. Keep the PDF's 30-scenario repeated evaluation, full morning briefing and broader access control tracked separately from local demos.
+Store runs and evidence in agent_runs and agent_steps. Authorize approval through services/access.py and the approve permission. Bind the actor to the verified token. Approval must atomically create one ticket per run and record the decision. Preserve escalations and rejection on retries. The console uses the shared identity session for approvals. The former standalone operator JWT helper is retired. Keep the PDF's 30-scenario repeated evaluation, full morning briefing and broader access control tracked separately from local demos.
+
+
+Mount the shared access middleware on each new service. Agent-hosted /api/v1/auth routes handle authentication and administration. Operational routes accept the shared HTTP-only session cookie; trusted internal agent calls relay the session to fixed local tool URLs. A delegated tool call is subject to the original user’s permissions. Keep identity endpoints outside the API request inspector. Public probes and API docs are available before login.

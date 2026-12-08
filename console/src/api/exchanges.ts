@@ -36,7 +36,10 @@ export async function apiFetch(url: string, init?: RequestInit): Promise<Respons
     output: "", status: "Pending", elapsed: 0 };
   publish(entry);
   try {
-    const response = await fetch(url,init);
+    const headers = new Headers(init?.headers);
+    headers.set("X-GridSense-Client", "console");
+    const response = await fetch(url,{...init,headers});
+    if (response.status === 401) window.dispatchEvent(new Event("session-expired"));
     const elapsed = Math.round(performance.now()-start);
     void response.clone().text().then(output => publish({...entry, output, elapsed, status: String(response.status)}))
       .catch(() => publish({...entry, output: "Response body unavailable", elapsed, status: String(response.status)}));

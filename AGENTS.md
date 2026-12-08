@@ -18,3 +18,11 @@ The user generally requests manual verification commands. When asked to leave va
 ## Capstone completion evidence
 
 Track the five required integrated demonstrations: raw load to forecast panel, inspection feedback to label, cited Knowledge answer and refusal, complaint approval to one ticket, and degraded operation with a dependency stopped. Verify shared Compose startup, green CI on main, secret hygiene, route authorization, contract tests and end-to-end coverage before claiming the pass gates. Local API demonstrations alone establish only the tested path.
+
+## Application access control
+
+Run all four FastAPI processes from the repository root. They share the local identity store in `.local/identity.sqlite3` (ignored by Git). Override with the same absolute `GRIDSENSE_AUTH_DB` path for every process if needed. PostgreSQL service accounts remain separate from operator accounts. Restrict filesystem access to the identity directory to the service owner. Use HTTPS with `GRIDSENSE_HTTPS=1` for shared hosting.
+
+Bootstrap once from a trusted server terminal: `.\.venv-ml\Scripts\python.exe -m services.access admin`. Enter a new password when prompted. Then restart all services, including any legacy ML instance, and Vite. Sign in on the console and use **Access management** to create roles, create users, assign roles or disable accounts. The last enabled administrator is protected.
+
+Admin manages identity and all operational features. Operator has full operational access including triage, approval and feedback. Viewer reads all panels and can query Knowledge. Inspector reads anomalies and records feedback. Analyst can read forecast, anomaly and Knowledge results. Custom roles select explicit capabilities. Include the panel read capability with its action capabilities for UI access. Session lifetime is one hour. Role reassignment and disablement revoke existing sessions. Manual smoke checks: anonymous protected request returns 401; viewer approval and directory access return 403; admin creates a custom role and user; disabling that account invalidates its session. Keep passwords and cookies out of logs and Git.

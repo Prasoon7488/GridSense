@@ -1,4 +1,5 @@
-﻿import { apiFetch } from "../../api/exchanges";
+import { usePermission } from "../../app/permissions";
+import { apiFetch } from "../../api/exchanges";
 import { useEffect, useState, type FormEvent } from "react";
 
 type Run = { ticket?: { ticket_id:string; approved_by:string; status:string } | null; run_id: string; status: string; priority_score: number; priority_breakdown: Record<string, number | string>; plan: { summary: string; evidence_limitations?: string[] }; steps: { tool: string; result: Record<string, unknown> }[] };
@@ -6,12 +7,14 @@ type Run = { ticket?: { ticket_id:string; approved_by:string; status:string } | 
 type RunSummary = Pick<Run, "run_id" | "status" | "priority_score">;
 
 export function OperationsConsole() {
+  const canTriage = usePermission("triage");
+  const canApprove = usePermission("approve");
   const [text, setText] = useState("");
   const [run, setRun] = useState<Run | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [updates,setUpdates] = useState<string[]>([]);
-  const [credential, setCredential] = useState("");
+
   const [complaints, setComplaints] = useState<{complaint_id:string;text:string}[]>([]);
   const [selected, setSelected] = useState("");
   useEffect(() => { apiFetch("/api/v1/complaints").then(r => { if (!r.ok) throw Error(); return r.json(); }).then(data => setComplaints(data.items)).catch(() => setError("Complaint inbox unavailable.")); }, []);
@@ -67,7 +70,7 @@ export function OperationsConsole() {
   async function decide(decision: "approve" | "reject") {
     if (!run || !window.confirm(`${decision === "approve" ? "Approve" : "Reject"} this proposed plan?`)) return;
     setBusy(true);
-    try { const response = await apiFetch(`/api/v1/runs/${run.run_id}/approve`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer "+credential.trim() }, body: JSON.stringify({ decision }) }); if (!response.ok) throw Error((await response.json()).detail || "Decision failed"); setRun(await response.json()); setCredential(""); setError(""); }
+    try { const response = await apiFetch(`/api/v1/runs/${run.run_id}/approve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ decision }) }); if (!response.ok) throw Error((await response.json()).detail || "Decision failed"); setRun(await response.json()); setError(""); }
     catch (error) { setError(error instanceof Error ? error.message : "Could not save the decision."); } finally { setBusy(false); }
   }
   return <div className="operations">
@@ -85,7 +88,7 @@ export function OperationsConsole() {
           <option key={c.complaint_id} value={c.complaint_id}>{c.complaint_id} · {c.text.slice(0,60)}</option>)}</select></label>
         {!selected && <label>Meter ID <span>(required for feeder lookup)</span><input required value={meter} onChange={e => setMeter(e.target.value)} placeholder="M000001" /></label>}
         <label>Complaint text<textarea readOnly={Boolean(selected)} required minLength={3} rows={3} value={text} onChange={e => setText(e.target.value)} /></label>
-        <button disabled={busy || !text.trim()}>Triage complaint</button>
+        <button disabled={!canTriage || busy || !text.trim()}>Triage complaint</button>
       </form>
       <section><h2>Recent runs</h2>{historyError ? <p>Run history unavailable.</p> : !history.length ? <p>No runs loaded.</p> :
         <ul className="run-list">{history.map(r => <li key={r.run_id}><button disabled={busy} onClick={() => inspect(r.run_id)}>
@@ -101,9 +104,9 @@ export function OperationsConsole() {
         {run.ticket && <p>Ticket <strong>{run.ticket.ticket_id}</strong> · {run.ticket.status} · approved by {run.ticket.approved_by}</p>}
         <h3>Evidence trace</h3>{!run.steps.length && <p>No tool observations recorded.</p>}{run.steps.map((step,index) =>
           <details key={index}><summary>{index+1}. {step.tool.replaceAll("_"," ")}</summary><pre>{JSON.stringify(step.result,null,2)}</pre></details>)}
-        {run.status === "pending_approval" && <div className="ops-decision"><label>Operator token<input type="password" autoComplete="off" value={credential} onChange={e => setCredential(e.target.value)} /></label>
-          <button disabled={busy || !credential.trim()} onClick={() => decide("approve")}>Approve and create ticket</button>{" "}
-          <button disabled={busy || !credential.trim()} onClick={() => decide("reject")}>Reject</button></div>}
+        {canApprove && run.status === "pending_approval" && <div className="ops-decision">
+          <button disabled={busy} onClick={() => decide("approve")}>Approve and create ticket</button>{" "}
+          <button disabled={busy} onClick={() => decide("reject")}>Reject</button></div>}
       </>}
     </section></div></div>;
 }

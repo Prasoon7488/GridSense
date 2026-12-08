@@ -541,3 +541,6 @@ def anomaly_analysis(feeder_id: str, since: date, hour: int = Query(12, ge=0, le
     labels = pd.read_csv(root / "data/gold/inspection_labels.csv")
     items = overview(data, feeder_id, when, labels)
     return {"items":items,"scored_at":when.isoformat(),"model_version":"peer-inspection-v1"}
+
+from services.access import protect
+protect(app, "anomaly")

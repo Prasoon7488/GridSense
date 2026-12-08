@@ -2,7 +2,8 @@ from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.responses import StreamingResponse
 from fastapi.encoders import jsonable_encoder
-import jwt
+from fastapi import Request as IncomingRequest
+from services.access import session_token, router as access_router
 import json
 import os
 from datetime import datetime
@@ -51,6 +52,8 @@ class Decision(BaseModel):
 def remote(url, payload=None, headers=None, timeout=8):
     req = Request(url, data=json.dumps(payload).encode() if payload else None,
                   headers={"User-Agent":"GridSense/1.0","Content-Type":"application/json", **(headers or {})})
+    if session_token.get():
+        req.add_unredirected_header("Authorization", "Bearer " + session_token.get())
     with urlopen(req, timeout=timeout) as response:
         return json.load(response)
 
@@ -272,18 +275,8 @@ def detail(run_id:str):
         return row
 
 
-def operator_identity(credentials: HTTPAuthorizationCredentials | None = Depends(HTTPBearer(auto_error=False))):
-    secret = os.getenv("JWT_SECRET")
-    if not secret:
-        raise HTTPException(503, "Configure JWT_SECRET on the Agent service")
-    try:
-        claims = jwt.decode(credentials.credentials if credentials else "", secret, algorithms=["HS256"],
-                            audience="gridsense-agent", options={"require":["sub","exp","role"]})
-    except jwt.InvalidTokenError:
-        raise HTTPException(401,"A valid operator token is required",headers={"WWW-Authenticate":"Bearer"}) from None
-    if claims["role"] != "operator" or not claims["sub"].strip():
-        raise HTTPException(403,"Operator role required")
-    return claims["sub"]
+def operator_identity(request: IncomingRequest):
+    return request.state.user['name']
 
 
 @app.post("/api/v1/runs/{run_id}/approve")
@@ -321,3 +314,8 @@ def briefing():
 
 
 
+
+app.include_router(access_router)
+
+from services.access import protect
+protect(app, "operations")

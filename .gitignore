@@ -28,3 +28,4 @@ mlruns/
 *.ckpt.data-*
 services/knowledge/storage/embeddings/*.npy
 services/knowledge/storage/index/*.index
+.local/

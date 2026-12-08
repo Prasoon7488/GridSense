@@ -1,4 +1,5 @@
-﻿import { apiFetch } from "../../api/exchanges";
+import { usePermission } from "../../app/permissions";
+import { apiFetch } from "../../api/exchanges";
 import { InspectionFeedback } from "./InspectionFeedback";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -31,6 +32,7 @@ function MeterDetail({meter,date,hour}:{meter:string;date:string;hour:string}) {
 }
 
 export function AnomalyInbox() {
+  const canRecord = usePermission("feedback");
   const [feeders, setFeeders] = useState<string[]>([]);
   const [feeder, setFeeder] = useState("");
   const [date, setDate] = useState("");
@@ -93,7 +95,7 @@ export function AnomalyInbox() {
       <input type="number" min="1" step="1" value={limit} onChange={e=>setLimit(e.target.value)} /></label>
       <ol>{result.items.filter(x=>x.score!==null).slice(0,Math.max(0,Math.floor(Number(limit)))).map(item=><li key={item.meter_id}>
         <strong>{item.meter_id}</strong> · {item.score?.toFixed(3)}<p>Largest peer deviations: {item.reasons.map(r=>r.replaceAll("_"," ")).join(", ")}</p>
-        <InspectionFeedback meter={item.meter_id}/></li>)}</ol>
+        {canRecord && <InspectionFeedback meter={item.meter_id}/>}</li>)}</ol>
       {!result.items.some(x=>x.score!==null) && <p>No comparable meter scores for this window.</p>}
     </section></>}</>;
 }

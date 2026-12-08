@@ -57,3 +57,6 @@ def create_app():
 
 
 app = create_app()
+
+from services.access import protect
+protect(app, "knowledge")
