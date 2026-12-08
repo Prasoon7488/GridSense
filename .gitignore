@@ -7,3 +7,15 @@ dist/
 *.log
 .DS_Store
 mlruns/
+
+# Local environment overrides and Python environments
+.env.*
+!.env.example
+.venv-*/
+
+# Local datasets, evaluation output, and duplicate project brief
+/data/gold/*.csv
+/data/gold/forecast-comparison.json
+/data/gold/inspection-evaluation.json
+/dl_test.csv
+/GridSense_Capstone_Project_Brief.pdf

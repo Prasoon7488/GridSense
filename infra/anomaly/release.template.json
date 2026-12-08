@@ -1,0 +1,35 @@
+{
+  "task": "anomaly",
+  "namespace": "rf-v2",
+  "adapter": "infra.anomaly.stage",
+  "dataset_version": "",
+  "configuration": {},
+  "parameters": {},
+  "holdout": "",
+  "holdout_sha256": "",
+  "features": {
+    "lag_1": "float64",
+    "lag_24": "float64",
+    "previous_temp": "float64",
+    "previous_humidity": "float64",
+    "previous_feeder_load": "float64",
+    "previous_ratio": "float64",
+    "previous_missing": "float64",
+    "sanctioned_kw": "float64",
+    "hour": "float64",
+    "day_of_week": "float64"
+  },
+  "policy": {
+    "primary": "average_precision",
+    "lower": {
+      "average_precision": null
+    },
+    "upper": {},
+    "minimize": false,
+    "improvement": null,
+    "max_latency_ms": null,
+    "max_bytes": null,
+    "prediction_min": 0,
+    "prediction_max": 1
+  }
+}

@@ -14,6 +14,11 @@ SELECT NOT EXISTS (SELECT FROM platform_meta.migrations WHERE version=2) AS appl
 \ir 002_access.sql
 INSERT INTO platform_meta.migrations(version) VALUES (2);
 \endif
+SELECT NOT EXISTS (SELECT FROM platform_meta.migrations WHERE version=3) AS apply_v3 \gset
+\if :apply_v3
+GRANT TEMPORARY ON DATABASE gridsense TO gs_ingest;
+INSERT INTO platform_meta.migrations(version) VALUES (3);
+\endif
 \getenv ingest DB_INGEST_PASSWORD
 \getenv forecast DB_FORECAST_PASSWORD
 \getenv anomaly DB_ANOMALY_PASSWORD
