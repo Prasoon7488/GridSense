@@ -5,7 +5,6 @@ import tensorflow as tf
 import matplotlib.pyplot as plt
 import joblib
 import json
-
 from pathlib import Path
 
 from sklearn.preprocessing import MinMaxScaler

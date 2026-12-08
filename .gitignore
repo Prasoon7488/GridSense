@@ -7,3 +7,24 @@ dist/
 *.log
 .DS_Store
 mlruns/
+
+# CSV datasets and compressed CSV exports at any depth
+*.[cC][sS][vV]
+*.[cC][sS][vV].[gG][zZ]
+
+# Trained models, fitted transformers and checkpoints
+*.keras
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.ckpt.index
+*.ckpt.data-*
+services/knowledge/storage/embeddings/*.npy
+services/knowledge/storage/index/*.index
