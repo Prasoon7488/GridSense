@@ -51,7 +51,7 @@ async def lifespan(app: FastAPI):
 
     try:
         initialize_database()
-        logger.info("Agent SQLite database initialized.")
+        logger.info("Agent PostgreSQL database connection is ready.")
     except Exception:
         logger.exception("Could not initialize Agent database.")
         raise

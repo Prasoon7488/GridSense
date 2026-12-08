@@ -9,6 +9,9 @@ Turn free-text outage complaints into prioritised, evidence-backed plans that a 
 ## Data you use
 `complaints`, `outage_events`, `crews`, `feeders`, `meters` (loaded by Platform), plus the Anomaly, Forecast and Knowledge APIs as tools. Use `complaints_labelled_examples.csv` to understand the categories.
 
+## Database
+Run the repository PostgreSQL migrations and configure `DATABASE_URL` for the `gs_agent` role, for example `postgresql://gs_agent:<password>@localhost:5432/gridsense`. The service stores runs in `agent_runs` and audit events in `agent_steps`; the schema is managed by `infra/postgres`, not by the service at startup.
+
 ## Endpoints you must expose
 (Starter specification: `contracts/api/agent.yaml`. Every service also exposes `/health`, `/ready` and `/model-info`.)
 - `POST /api/v1/triage`

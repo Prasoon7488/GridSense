@@ -1,153 +1,141 @@
-
-import json
-import sqlite3
+import os
 import uuid
-
-from datetime import datetime, timezone
 from pathlib import Path
+
+import psycopg
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+from dotenv import load_dotenv
 
 
 AGENT_ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = AGENT_ROOT / "agent_runs.db"
+load_dotenv(AGENT_ROOT / ".env")
 
 
 def get_connection():
-    connection = sqlite3.connect(DB_PATH, timeout=10)
-    connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON")
-    return connection
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        raise RuntimeError("DATABASE_URL is required for the agent service")
 
-
-def now_utc():
-    return datetime.now(timezone.utc).isoformat()
+    return psycopg.connect(database_url, row_factory=dict_row)
 
 
 def initialize_database():
+    """Check PostgreSQL connectivity; schema is managed by infra migrations."""
     with get_connection() as connection:
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS agent_runs (
-                run_id TEXT PRIMARY KEY,
-                complaint_json TEXT NOT NULL,
-                plan_json TEXT NOT NULL,
-                status TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
-            )
-        """)
+        connection.execute("SELECT 1").fetchone()
 
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS agent_audit (
-                audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                run_id TEXT NOT NULL,
-                event_type TEXT NOT NULL,
-                actor TEXT,
-                details_json TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                FOREIGN KEY (run_id) REFERENCES agent_runs(run_id)
-            )
-        """)
+
+def _append_audit(connection, run_id, event_type, actor, details):
+    row = connection.execute(
+        """
+        SELECT COALESCE(MAX(step_no), 0) + 1 AS step_no
+        FROM agent_steps
+        WHERE run_id = %s
+        """,
+        (run_id,),
+    ).fetchone()
+    connection.execute(
+        """
+        INSERT INTO agent_steps (run_id, step_no, tool, args, result)
+        VALUES (%s, %s, %s, %s::jsonb, %s::jsonb)
+        """,
+        (run_id, row["step_no"], event_type,
+         Jsonb({"actor": actor}), Jsonb(details)),
+    )
+
+
+def _run_from_row(row, audit_rows):
+    stored_plan = row["plan"] or {}
+    if isinstance(stored_plan, dict) and "_agent_complaint" in stored_plan:
+        complaint = stored_plan["_agent_complaint"]
+        plan = {key: value for key, value in stored_plan.items()
+                if key != "_agent_complaint"}
+    else:
+        complaint = {"complaint_id": row["complaint_id"]}
+        plan = stored_plan
+
+    return {
+        "run_id": row["run_id"],
+        "status": row["status"],
+        "created_at": row["created_at"],
+        "updated_at": row["updated_at"],
+        "complaint": complaint,
+        "plan": plan,
+        "audit": [
+            {
+                "audit_id": item["step_no"],
+                "event_type": item["tool"],
+                "actor": (item["args"] or {}).get("actor"),
+                "details": item["result"] or {},
+                "created_at": item["ts"],
+            }
+            for item in audit_rows
+        ],
+    }
 
 
 def create_run(complaint: dict, plan: dict) -> dict:
-    initialize_database()
-
     run_id = str(uuid.uuid4())
-    timestamp = now_utc()
-    status = plan["status"]
+    stored_plan = {**plan, "_agent_complaint": complaint}
 
     with get_connection() as connection:
         connection.execute(
             """
-            INSERT INTO agent_runs (
-                run_id, complaint_json, plan_json,
-                status, created_at, updated_at
-            )
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO agent_runs (run_id, complaint_id, status, plan)
+            VALUES (%s, %s, %s, %s::jsonb)
             """,
-            (
-                run_id,
-                json.dumps(complaint),
-                json.dumps(plan),
-                status,
-                timestamp,
-                timestamp,
-            ),
+            (run_id, complaint.get("complaint_id"), plan["status"],
+             Jsonb(stored_plan)),
         )
-
-        connection.execute(
-            """
-            INSERT INTO agent_audit (
-                run_id, event_type, actor, details_json, created_at
-            )
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (
-                run_id,
-                "run_created",
-                "agent",
-                json.dumps({"status": status}),
-                timestamp,
-            ),
-        )
+        _append_audit(connection, run_id, "run_created", "agent",
+                      {"status": plan["status"]})
 
     return get_run(run_id)
 
 
 def get_run(run_id: str) -> dict | None:
-    initialize_database()
-
     with get_connection() as connection:
         row = connection.execute(
-            "SELECT * FROM agent_runs WHERE run_id = ?",
+            """
+            SELECT run_id, complaint_id, status, plan, created_at,
+                   COALESCE((SELECT MAX(ts) FROM agent_steps s
+                             WHERE s.run_id = r.run_id), created_at) AS updated_at
+            FROM agent_runs r
+            WHERE run_id = %s
+            """,
             (run_id,),
         ).fetchone()
-
         if row is None:
             return None
 
         audits = connection.execute(
             """
-            SELECT audit_id, event_type, actor,
-                   details_json, created_at
-            FROM agent_audit
-            WHERE run_id = ?
-            ORDER BY audit_id
+            SELECT step_no, tool, args, result, ts
+            FROM agent_steps
+            WHERE run_id = %s
+            ORDER BY step_no
             """,
             (run_id,),
         ).fetchall()
 
-    result = dict(row)
-    result["complaint"] = json.loads(result.pop("complaint_json"))
-    result["plan"] = json.loads(result.pop("plan_json"))
-
-    result["audit"] = [
-        {
-            "audit_id": item["audit_id"],
-            "event_type": item["event_type"],
-            "actor": item["actor"],
-            "details": json.loads(item["details_json"]),
-            "created_at": item["created_at"],
-        }
-        for item in audits
-    ]
-
-    return result
+    return _run_from_row(row, audits)
 
 
 def list_runs(limit: int = 50, offset: int = 0) -> list[dict]:
-    initialize_database()
-
     with get_connection() as connection:
         rows = connection.execute(
             """
-            SELECT run_id, status, created_at, updated_at
-            FROM agent_runs
-            ORDER BY created_at DESC
-            LIMIT ? OFFSET ?
+            SELECT r.run_id, r.status, r.created_at,
+                   COALESCE(MAX(s.ts), r.created_at) AS updated_at
+            FROM agent_runs r
+            LEFT JOIN agent_steps s ON s.run_id = r.run_id
+            GROUP BY r.run_id
+            ORDER BY r.created_at DESC
+            LIMIT %s OFFSET %s
             """,
             (limit, offset),
         ).fetchall()
-
     return [dict(row) for row in rows]
 
 
@@ -159,63 +147,28 @@ def update_run_decision(
     event_type: str,
     details: dict,
 ) -> dict | None:
-    """
-    Atomically update a run and append its audit event.
-
-    The pending status check prevents two simultaneous decisions
-    from both succeeding.
-    """
-
-    timestamp = now_utc()
-
+    """Atomically update a pending run and append its audit step."""
     with get_connection() as connection:
-        connection.execute("BEGIN IMMEDIATE")
-
         row = connection.execute(
-            "SELECT status FROM agent_runs WHERE run_id = ?",
+            "SELECT status, plan FROM agent_runs WHERE run_id = %s FOR UPDATE",
             (run_id,),
         ).fetchone()
-
         if row is None:
-            connection.rollback()
             return None
-
         if row["status"] != "pending_approval":
-            connection.rollback()
-            raise ValueError(
-                "This run is no longer pending approval."
-            )
+            raise ValueError("This run is no longer pending approval.")
 
+        old_plan = row["plan"] or {}
+        complaint = old_plan.get("_agent_complaint", {})
+        stored_plan = {**updated_plan, "_agent_complaint": complaint}
         connection.execute(
             """
             UPDATE agent_runs
-            SET plan_json = ?, status = ?, updated_at = ?
-            WHERE run_id = ? AND status = 'pending_approval'
+            SET plan = %s::jsonb, status = %s
+            WHERE run_id = %s
             """,
-            (
-                json.dumps(updated_plan),
-                new_status,
-                timestamp,
-                run_id,
-            ),
+            (Jsonb(stored_plan), new_status, run_id),
         )
-
-        connection.execute(
-            """
-            INSERT INTO agent_audit (
-                run_id, event_type, actor, details_json, created_at
-            )
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (
-                run_id,
-                event_type,
-                actor,
-                json.dumps(details),
-                timestamp,
-            ),
-        )
-
-        connection.commit()
+        _append_audit(connection, run_id, event_type, actor, details)
 
     return get_run(run_id)
