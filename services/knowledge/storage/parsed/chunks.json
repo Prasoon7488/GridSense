@@ -7,7 +7,7 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "GUIDE-01_distribution_transformer_maintenance.pdf",
-        "chunk_id": "542109d68bfc4a2f567d",
+        "chunk_id": "dda3043053e11da0557e",
         "chunk_index": 1,
         "section_path": [],
         "section_heading": null,
@@ -16,9 +16,9 @@
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "GridSense Distribution Co. | GUIDE-01 Distribution Transformer Maintenance Guide | Version 1.0 Distribution Transformer Maintenance Guide Document GUIDE-01 | Version 1.0 | Effective 2023-01-01 | Status: Current",
+        "text": "GridSense Distribution Co. | GUIDE-01 Distribution Transformer Maintenance Guide | Version 1.0\nDistribution Transformer Maintenance Guide\nDocument GUIDE-01 | Version 1.0 | Effective 2023-01-01 | Status: Current",
         "character_count": 210,
-        "content_hash": "ddad91dc9e25f0d7f24883bc62483004bc579f43fecb82c56001521ce25ffd8b"
+        "content_hash": "866c0e3c2561b066a24860c348a57e5db0711b7bbe36ded04747a4d7125df6f7"
     },
     {
         "document_id": "GUIDE-01_distribution_transformer_maintenance",
@@ -28,21 +28,20 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "GUIDE-01_distribution_transformer_maintenance.pdf",
-        "chunk_id": "83147701a4294c2d4c96",
+        "chunk_id": "3a32370bbe027ce3ffa0",
         "chunk_index": 2,
         "section_path": [
-            "3 Defects and actions",
-            "3.1 See the table below for the usual defects and the action to take."
+            "1. Routine inspection"
         ],
-        "section_heading": "3.1 See the table below for the usual defects and the action to take.",
+        "section_heading": "1. Routine inspection",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "Defect Indication Action Low oil level Gauge below minimum mark Top up and find the leak Silica gel saturated Gel has changed colour Replace the gel Hot connection Thermal scan shows a hotspot Tighten or replace the lug Oil leak at bushing Visible seepage Plan replacement of the gasket",
-        "character_count": 286,
-        "content_hash": "cf5294fcc49f33da41424a8c03886fa8ca0d48536466edb5d90ee764c56d035e"
+        "text": "1. Routine inspection\n\n1.1 Inspect every distribution transformer every 6 months.\n1.2 Check oil level, silica gel colour, bushing cleanliness, leaks and the condition of the earthing connection.",
+        "character_count": 194,
+        "content_hash": "8bad9b4072b9d30ca6696a6051af0a9ab54172ea570b74d02a27216fd542e47e"
     },
     {
         "document_id": "GUIDE-01_distribution_transformer_maintenance",
@@ -52,138 +51,66 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "GUIDE-01_distribution_transformer_maintenance.pdf",
-        "chunk_id": "90fc1b6772f7176bad53",
+        "chunk_id": "c9adaa67a4721cae5c71",
         "chunk_index": 3,
         "section_path": [
-            "4 Earthing",
-            "4.1 Earthing resistance should be below 5 ohms for transformers covered by this guide."
+            "2. Thermal survey"
         ],
-        "section_heading": "4.1 Earthing resistance should be below 5 ohms for transformers covered by this guide.",
+        "section_heading": "2. Thermal survey",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 71,
-        "content_hash": "99c87b1d85c72c83da64529ded8e2e967bbcfa4d6cf217bb83616ce143124873"
+        "text": "2. Thermal survey\n\n2.1 A thermal survey of connections and bushings is carried out once a year.",
+        "character_count": 95,
+        "content_hash": "f943ac1548cd4c7f34b5be8d39eba473e521ecfee32d5a3519455e4e512916a4"
     },
     {
-        "document_id": "SOP-01_outage_complaint_handling_v1.0",
-        "title": "SOP-01 outage complaint handling v1.0",
-        "document_type": "SOP",
-        "version": "1.0",
+        "document_id": "GUIDE-01_distribution_transformer_maintenance",
+        "title": "GUIDE-01 distribution transformer maintenance",
+        "document_type": "GUIDE",
+        "version": "unknown",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "0bfa301612a3e32ca974",
-        "chunk_index": 1,
-        "section_path": [],
-        "section_heading": null,
-        "page_numbers": [
-            1
-        ],
-        "page_start": 1,
-        "page_end": 1,
-        "text": "GridSense Distribution Co. | SOP-01 Outage Complaint Handling | Version 1.0 Outage Complaint Handling Document SOP-01 | Version 1.0 | Effective 2024-01-01 | Status: Current",
-        "character_count": 172,
-        "content_hash": "a081720b44a2d90ab73e9e3e613078ed2a2fed8b6a72b8339a320f9f67a2b0a6"
-    },
-    {
-        "document_id": "SOP-01_outage_complaint_handling_v1.0",
-        "title": "SOP-01 outage complaint handling v1.0",
-        "document_type": "SOP",
-        "version": "1.0",
-        "status": "current",
-        "effective_date": null,
-        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "35ab8741cd489cabcb01",
-        "chunk_index": 2,
-        "section_path": [
-            "1 Purpose and scope",
-            "1.1 This procedure explains how the control room receives, classifies and prioritises customer complaints"
-        ],
-        "section_heading": "1.1 This procedure explains how the control room receives, classifies and prioritises customer complaints",
-        "page_numbers": [
-            1
-        ],
-        "page_start": 1,
-        "page_end": 1,
-        "text": "about supply interruptions, voltage problems and related faults.",
-        "character_count": 64,
-        "content_hash": "b445dd4ccdb265f3637e260780fa816f857a661bb326ef37c1e6dd3ee53641d7"
-    },
-    {
-        "document_id": "SOP-01_outage_complaint_handling_v1.0",
-        "title": "SOP-01 outage complaint handling v1.0",
-        "document_type": "SOP",
-        "version": "1.0",
-        "status": "current",
-        "effective_date": null,
-        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "4f735c6224127f308ed6",
-        "chunk_index": 3,
-        "section_path": [
-            "2 Intake",
-            "2.1 Record the location, the meter number if the customer knows it, the time the problem began and whether"
-        ],
-        "section_heading": "2.1 Record the location, the meter number if the customer knows it, the time the problem began and whether",
-        "page_numbers": [
-            1
-        ],
-        "page_start": 1,
-        "page_end": 1,
-        "text": "neighbours are affected.",
-        "character_count": 24,
-        "content_hash": "09edc6739bd29ee9e8b5ace65b2c57bcfb9bd589611c74359f3d65f96d8e2c93"
-    },
-    {
-        "document_id": "SOP-01_outage_complaint_handling_v1.0",
-        "title": "SOP-01 outage complaint handling v1.0",
-        "document_type": "SOP",
-        "version": "1.0",
-        "status": "current",
-        "effective_date": null,
-        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "0d8b22d05283be35c6bb",
+        "source_filename": "GUIDE-01_distribution_transformer_maintenance.pdf",
+        "chunk_id": "665aabce74006989f768",
         "chunk_index": 4,
         "section_path": [
-            "2 Intake",
-            "2.2 Ask whether anything unsafe is visible, such as fallen wires, sparking equipment or smoke. Any such report"
+            "3. Defects and actions"
         ],
-        "section_heading": "2.2 Ask whether anything unsafe is visible, such as fallen wires, sparking equipment or smoke. Any such report",
+        "section_heading": "3. Defects and actions",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "is handled under SOP-03.",
-        "character_count": 24,
-        "content_hash": "c8560a26ce2c7cf14fa9d57dcc241c94bafe48615017b937534896ca2daa3c50"
+        "text": "3. Defects and actions\n\n3.1 See the table below for the usual defects and the action to take.\nDefect Indication Action\nLow oil level Gauge below minimum mark Top up and find the leak\nSilica gel saturated Gel has changed colour Replace the gel\nHot connection Thermal scan shows a hotspot Tighten or replace the lug\nOil leak at bushing Visible seepage Plan replacement of the gasket",
+        "character_count": 380,
+        "content_hash": "4513e2de8b1f77c8a7d7a66403a692843321a7b73c305a8bcbcc5f4da150e0f9"
     },
     {
-        "document_id": "SOP-01_outage_complaint_handling_v1.0",
-        "title": "SOP-01 outage complaint handling v1.0",
-        "document_type": "SOP",
-        "version": "1.0",
+        "document_id": "GUIDE-01_distribution_transformer_maintenance",
+        "title": "GUIDE-01 distribution transformer maintenance",
+        "document_type": "GUIDE",
+        "version": "unknown",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "af50483423a257908800",
+        "source_filename": "GUIDE-01_distribution_transformer_maintenance.pdf",
+        "chunk_id": "a17c8235cf629335a793",
         "chunk_index": 5,
         "section_path": [
-            "3 Classification",
-            "3.1 Each complaint is assigned one category: feeder outage, single-premise no supply, voltage problem, meter"
+            "4. Earthing"
         ],
-        "section_heading": "3.1 Each complaint is assigned one category: feeder outage, single-premise no supply, voltage problem, meter",
+        "section_heading": "4. Earthing",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "problem, billing, safety hazard, service request or acknowledgement.",
-        "character_count": 68,
-        "content_hash": "cec16fa8a9d22857e7a3e053ad0115e75a34d8124a0186a2584d818aa4b0ba19"
+        "text": "4. Earthing\n\n4.1 Earthing resistance should be below 5 ohms for transformers covered by this guide.",
+        "character_count": 99,
+        "content_hash": "e069c904124f54c0754880d8008a5d7f301ab49b000bb97cf9931c4712e727e6"
     },
     {
         "document_id": "SOP-01_outage_complaint_handling_v1.0",
@@ -193,21 +120,133 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "8d2014830863c86ba2d2",
+        "chunk_id": "a057563486db7c14f349",
+        "chunk_index": 1,
+        "section_path": [],
+        "section_heading": null,
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "GridSense Distribution Co. | SOP-01 Outage Complaint Handling | Version 1.0\nOutage Complaint Handling\nDocument SOP-01 | Version 1.0 | Effective 2024-01-01 | Status: Current",
+        "character_count": 172,
+        "content_hash": "68579a78750dad90c9bc072cc134580ce0e548d43fb03e060baacfa857bcc826"
+    },
+    {
+        "document_id": "SOP-01_outage_complaint_handling_v1.0",
+        "title": "SOP-01 outage complaint handling v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
+        "chunk_id": "55e5259af8ebd0e2e689",
+        "chunk_index": 2,
+        "section_path": [
+            "1. Purpose and scope"
+        ],
+        "section_heading": "1. Purpose and scope",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "1. Purpose and scope\n\n1.1 This procedure explains how the control room receives, classifies and prioritises customer complaints\nabout supply interruptions, voltage problems and related faults.\n1.2 It applies to all complaint channels: call centre, mobile app, messaging and email.",
+        "character_count": 280,
+        "content_hash": "0f07d3bc371daa5e7bc227f159c8c336b4f1e1100fb74382ad60bc078e86e4a8"
+    },
+    {
+        "document_id": "SOP-01_outage_complaint_handling_v1.0",
+        "title": "SOP-01 outage complaint handling v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
+        "chunk_id": "781a7ac2363449ee08b7",
+        "chunk_index": 3,
+        "section_path": [
+            "2. Intake"
+        ],
+        "section_heading": "2. Intake",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "2. Intake\n\n2.1 Record the location, the meter number if the customer knows it, the time the problem began and whether\nneighbours are affected.\n2.2 Ask whether anything unsafe is visible, such as fallen wires, sparking equipment or smoke. Any such report\nis handled under SOP-03.",
+        "character_count": 278,
+        "content_hash": "d0c3174ee48cc10fca52c15057e0e5db332522d8d825a013770e2091b221c140"
+    },
+    {
+        "document_id": "SOP-01_outage_complaint_handling_v1.0",
+        "title": "SOP-01 outage complaint handling v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
+        "chunk_id": "1030b1de0004e5558dbc",
+        "chunk_index": 4,
+        "section_path": [
+            "3. Classification"
+        ],
+        "section_heading": "3. Classification",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "3. Classification\n\n3.1 Each complaint is assigned one category: feeder outage, single-premise no supply, voltage problem, meter\nproblem, billing, safety hazard, service request or acknowledgement.\n3.2 A complaint that cannot be classified is returned to the customer for clarification and is not assigned a crew.",
+        "character_count": 312,
+        "content_hash": "5f1eaecf8eaab71b840215499b9751caf08288490f41818fff4d51147d7b97bc"
+    },
+    {
+        "document_id": "SOP-01_outage_complaint_handling_v1.0",
+        "title": "SOP-01 outage complaint handling v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
+        "chunk_id": "25644e25e4f664c92be4",
+        "chunk_index": 5,
+        "section_path": [
+            "4. Clustering rule"
+        ],
+        "section_heading": "4. Clustering rule",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "4. Clustering rule\n\n4.1 If five or more complaints arrive from the same feeder area within 20 minutes, treat it as a probable\nfeeder-level outage and notify the shift engineer.\n4.2 Before dispatching a crew for a single complaint, check whether the feeder is already in a known outage or\nplanned shutdown.",
+        "character_count": 305,
+        "content_hash": "e40e33cb49eed0b44e0f06a230cde65250b92121bbf0567e97547dab4f3ee7ad"
+    },
+    {
+        "document_id": "SOP-01_outage_complaint_handling_v1.0",
+        "title": "SOP-01 outage complaint handling v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
+        "chunk_id": "453c80549574ba283ac6",
         "chunk_index": 6,
         "section_path": [
-            "4 Clustering rule",
-            "4.1 If five or more complaints arrive from the same feeder area within 20 minutes, treat it as a probable"
+            "5. Priority"
         ],
-        "section_heading": "4.1 If five or more complaints arrive from the same feeder area within 20 minutes, treat it as a probable",
+        "section_heading": "5. Priority",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "feeder-level outage and notify the shift engineer.",
-        "character_count": 50,
-        "content_hash": "73c342c630be0be784f6703c38191e11cd64828a211488c95fafbe21653806b5"
+        "text": "5. Priority\n\n5.1 Priority order is: safety hazard first, then critical facilities (hospitals, water pumping stations, emergency\nservices), then the number of customers affected, then the age of the outage.\n5.2 Outage age is counted from the first complaint or the first telemetry alarm, whichever is earlier.",
+        "character_count": 308,
+        "content_hash": "ddb66cf6be13a5aa3b0dde42c9dd920d7a28cdc16f57e6903a8ca20e739fa032"
     },
     {
         "document_id": "SOP-01_outage_complaint_handling_v1.0",
@@ -217,21 +256,20 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "236cec32cd1c6a94b6bd",
+        "chunk_id": "dc53987024561b7fdfaf",
         "chunk_index": 7,
         "section_path": [
-            "4 Clustering rule",
-            "4.2 Before dispatching a crew for a single complaint, check whether the feeder is already in a known outage or"
+            "6. Customer communication"
         ],
-        "section_heading": "4.2 Before dispatching a crew for a single complaint, check whether the feeder is already in a known outage or",
+        "section_heading": "6. Customer communication",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "planned shutdown.",
-        "character_count": 17,
-        "content_hash": "cd1633eff40ba87d516f7d806561fa3bbe38d49da2c2bdb38c0cc3b6f23d46cc"
+        "text": "6. Customer communication\n\n6.1 Acknowledge every complaint within 10 minutes by app notification or SMS.\n6.2 Give an estimated restoration time only when the shift engineer has confirmed it.",
+        "character_count": 190,
+        "content_hash": "248441757b2f704167bb5c5a1f79a52a38e7c3d45783bdbbd87a118eaae466c3"
     },
     {
         "document_id": "SOP-01_outage_complaint_handling_v1.0",
@@ -241,45 +279,20 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "48689541324ccbfd88df",
+        "chunk_id": "16961fef6084f3c04690",
         "chunk_index": 8,
         "section_path": [
-            "5 Priority",
-            "5.1 Priority order is: safety hazard first, then critical facilities (hospitals, water pumping stations, emergency"
+            "7. Records"
         ],
-        "section_heading": "5.1 Priority order is: safety hazard first, then critical facilities (hospitals, water pumping stations, emergency",
+        "section_heading": "7. Records",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "services), then the number of customers affected, then the age of the outage.",
-        "character_count": 77,
-        "content_hash": "5adf8de7bb14091d39900a2c060d9da0e45aa3654606fbd83e108e1bc040726a"
-    },
-    {
-        "document_id": "SOP-01_outage_complaint_handling_v1.0",
-        "title": "SOP-01 outage complaint handling v1.0",
-        "document_type": "SOP",
-        "version": "1.0",
-        "status": "current",
-        "effective_date": null,
-        "source_filename": "SOP-01_outage_complaint_handling_v1.0.pdf",
-        "chunk_id": "87a6bfe54fc279840100",
-        "chunk_index": 9,
-        "section_path": [
-            "7 Records",
-            "7.1 Every complaint, decision and approval must be recorded with the name of the person who approved any"
-        ],
-        "section_heading": "7.1 Every complaint, decision and approval must be recorded with the name of the person who approved any",
-        "page_numbers": [
-            1
-        ],
-        "page_start": 1,
-        "page_end": 1,
-        "text": "dispatch. Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 81,
-        "content_hash": "a2f24eb08fec06698bc7ae9a57cdbb6049f5013207327f50072741e7776a62f6"
+        "text": "7. Records\n\n7.1 Every complaint, decision and approval must be recorded with the name of the person who approved any\ndispatch.",
+        "character_count": 126,
+        "content_hash": "000b667d93005d2b4f39ba4ed5dcf03c42fc8be3662e75685134d8f6434d6f4e"
     },
     {
         "document_id": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED",
@@ -289,7 +302,7 @@
         "status": "superseded",
         "effective_date": null,
         "source_filename": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED.pdf",
-        "chunk_id": "7a45da461649ca57dc16",
+        "chunk_id": "8fcab966da61d14111df",
         "chunk_index": 1,
         "section_path": [],
         "section_heading": null,
@@ -298,9 +311,9 @@
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "GridSense Distribution Co. | SOP-02 Feeder Trip Response | Version 1.0 Feeder Trip Response Document SOP-02 | Version 1.0 | Effective 2023-01-01 | Status: SUPERSEDED on 2024-06-01 by version 2.0",
+        "text": "GridSense Distribution Co. | SOP-02 Feeder Trip Response | Version 1.0\nFeeder Trip Response\nDocument SOP-02 | Version 1.0 | Effective 2023-01-01 | Status: SUPERSEDED on 2024-06-01 by version 2.0",
         "character_count": 194,
-        "content_hash": "8578728df99367a3bd8387366f328d4f72fc67ae60835e00e767c0901e5b7202"
+        "content_hash": "4eefd947141ed22724263def588b200ca72adf5f3ffcfde0671aa0f94ace575f"
     },
     {
         "document_id": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED",
@@ -310,138 +323,89 @@
         "status": "superseded",
         "effective_date": null,
         "source_filename": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED.pdf",
-        "chunk_id": "a653c0b766586165407d",
+        "chunk_id": "d0dab66934879f285d32",
         "chunk_index": 2,
         "section_path": [
-            "4 Restoration target",
-            "4.1 The target time to restore supply after a feeder trip is 4 hours for all areas."
+            "1. Purpose"
         ],
-        "section_heading": "4.1 The target time to restore supply after a feeder trip is 4 hours for all areas.",
+        "section_heading": "1. Purpose",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 71,
-        "content_hash": "99c87b1d85c72c83da64529ded8e2e967bbcfa4d6cf217bb83616ce143124873"
+        "text": "1. Purpose\n\n1.1 This procedure describes the steps after a distribution feeder trips out.",
+        "character_count": 89,
+        "content_hash": "c7a8ca5bda9e2015894ecd269d39eb25d5e17aa82260c6004f182aaedae149dc"
     },
     {
-        "document_id": "SOP-02_feeder_trip_response_v2.0",
-        "title": "SOP-02 feeder trip response v2.0",
+        "document_id": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED",
+        "title": "SOP-02 feeder trip response v1.0 SUPERSEDED",
         "document_type": "SOP",
-        "version": "2.0",
-        "status": "current",
+        "version": "1.0",
+        "status": "superseded",
         "effective_date": null,
-        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
-        "chunk_id": "9081cf32d425b68acf8a",
-        "chunk_index": 1,
-        "section_path": [],
-        "section_heading": null,
-        "page_numbers": [
-            1
-        ],
-        "page_start": 1,
-        "page_end": 1,
-        "text": "GridSense Distribution Co. | SOP-02 Feeder Trip Response | Version 2.0 Feeder Trip Response Document SOP-02 | Version 2.0 | Effective 2024-06-01 | Status: Current (replaces version 1.0)",
-        "character_count": 185,
-        "content_hash": "42392266220365e489a0e312cdb589b90a7e7de59fe0697cf80dbec0a87507eb"
-    },
-    {
-        "document_id": "SOP-02_feeder_trip_response_v2.0",
-        "title": "SOP-02 feeder trip response v2.0",
-        "document_type": "SOP",
-        "version": "2.0",
-        "status": "current",
-        "effective_date": null,
-        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
-        "chunk_id": "c43d240917e1a9a52a58",
-        "chunk_index": 2,
-        "section_path": [
-            "1 Purpose",
-            "1.1 This procedure describes the steps after a distribution feeder trips out. It replaces version 1.0, which is"
-        ],
-        "section_heading": "1.1 This procedure describes the steps after a distribution feeder trips out. It replaces version 1.0, which is",
-        "page_numbers": [
-            1
-        ],
-        "page_start": 1,
-        "page_end": 1,
-        "text": "withdrawn.",
-        "character_count": 10,
-        "content_hash": "ed6fd36b588b26652007a78b48f0fea10a793be88f8ecb5fa1a879e9c4586437"
-    },
-    {
-        "document_id": "SOP-02_feeder_trip_response_v2.0",
-        "title": "SOP-02 feeder trip response v2.0",
-        "document_type": "SOP",
-        "version": "2.0",
-        "status": "current",
-        "effective_date": null,
-        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
-        "chunk_id": "a21d019145eecccb8467",
+        "source_filename": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED.pdf",
+        "chunk_id": "b381e6747cbcc7254670",
         "chunk_index": 3,
         "section_path": [
-            "2 Immediate actions",
-            "2.2 Check whether any safety hazard has been reported on the feeder. If one has, do not re-energise and"
+            "2. Immediate actions"
         ],
-        "section_heading": "2.2 Check whether any safety hazard has been reported on the feeder. If one has, do not re-energise and",
+        "section_heading": "2. Immediate actions",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "follow SOP-03.",
-        "character_count": 14,
-        "content_hash": "260af3a40f6eafb9147ce65d4890c28287de12b5787aa3b2cf7da681a46f2e52"
+        "text": "2. Immediate actions\n\n2.1 Confirm the trip on the monitoring screen and note the protection relay indication.\n2.2 Attempt one automatic re-energisation after 3 minutes.",
+        "character_count": 168,
+        "content_hash": "86237089486e7fe15e7381a69890e75bbad4b5611b456b9a4ccd6a7406d7cbd3"
     },
     {
-        "document_id": "SOP-02_feeder_trip_response_v2.0",
-        "title": "SOP-02 feeder trip response v2.0",
+        "document_id": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED",
+        "title": "SOP-02 feeder trip response v1.0 SUPERSEDED",
         "document_type": "SOP",
-        "version": "2.0",
-        "status": "current",
+        "version": "1.0",
+        "status": "superseded",
         "effective_date": null,
-        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
-        "chunk_id": "423b81ed824f0a9a7c67",
+        "source_filename": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED.pdf",
+        "chunk_id": "bb7e195358409fb04b83",
         "chunk_index": 4,
         "section_path": [
-            "3 Re-energisation",
-            "3.1 If no hazard is reported, a single manual re-energisation may be attempted after 5 minutes, with the shift"
+            "3. If re-energisation fails"
         ],
-        "section_heading": "3.1 If no hazard is reported, a single manual re-energisation may be attempted after 5 minutes, with the shift",
+        "section_heading": "3. If re-energisation fails",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "engineer's approval.",
-        "character_count": 20,
-        "content_hash": "9d3ea6cb8dc6da4e5b31b5e744306d4ca150c1856097d4f9b3908e37eefee7ca"
+        "text": "3. If re-energisation fails\n\n3.1 Dispatch a line patrol crew to inspect the feeder from the substation outward.\n3.2 Do not attempt a second re-energisation until the patrol confirms the line is clear.",
+        "character_count": 200,
+        "content_hash": "2143a17201c4c90200c3f3b96e7cb582b2bc85294954acd6f01414b04c9f5ffe"
     },
     {
-        "document_id": "SOP-02_feeder_trip_response_v2.0",
-        "title": "SOP-02 feeder trip response v2.0",
+        "document_id": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED",
+        "title": "SOP-02 feeder trip response v1.0 SUPERSEDED",
         "document_type": "SOP",
-        "version": "2.0",
-        "status": "current",
+        "version": "1.0",
+        "status": "superseded",
         "effective_date": null,
-        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
-        "chunk_id": "e908765d35658adca77b",
+        "source_filename": "SOP-02_feeder_trip_response_v1.0_SUPERSEDED.pdf",
+        "chunk_id": "ff145cc19d55d5635233",
         "chunk_index": 5,
         "section_path": [
-            "5 Internal restoration targets",
-            "5.1 The internal target to restore supply is 3 hours in urban areas, 4 hours in semi-urban areas and 5 hours in"
+            "4. Restoration target"
         ],
-        "section_heading": "5.1 The internal target to restore supply is 3 hours in urban areas, 4 hours in semi-urban areas and 5 hours in",
+        "section_heading": "4. Restoration target",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "rural areas.",
-        "character_count": 12,
-        "content_hash": "ea3202ff696ac0267422cd1b5fcebe8574a3c6ddc779a5c026c9c13630ceb106"
+        "text": "4. Restoration target\n\n4.1 The target time to restore supply after a feeder trip is 4 hours for all areas.",
+        "character_count": 106,
+        "content_hash": "338f1a5f1aa40567d75c845d62aed7e5e72523111def30c821823dfe1d9f4b1d"
     },
     {
         "document_id": "SOP-02_feeder_trip_response_v2.0",
@@ -451,31 +415,7 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
-        "chunk_id": "a5dc0e4f062e96d706a1",
-        "chunk_index": 6,
-        "section_path": [
-            "5 Internal restoration targets",
-            "5.2 These internal targets are stricter than the maximum times permitted by STD-01."
-        ],
-        "section_heading": "5.2 These internal targets are stricter than the maximum times permitted by STD-01.",
-        "page_numbers": [
-            1
-        ],
-        "page_start": 1,
-        "page_end": 1,
-        "text": "Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 71,
-        "content_hash": "99c87b1d85c72c83da64529ded8e2e967bbcfa4d6cf217bb83616ce143124873"
-    },
-    {
-        "document_id": "SOP-03_safety_hazard_response_v1.1",
-        "title": "SOP-03 safety hazard response v1.1",
-        "document_type": "SOP",
-        "version": "1.1",
-        "status": "current",
-        "effective_date": null,
-        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
-        "chunk_id": "a5732967d49c4eff48fc",
+        "chunk_id": "dfc40570d691fd7ea4c8",
         "chunk_index": 1,
         "section_path": [],
         "section_heading": null,
@@ -484,91 +424,134 @@
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "GridSense Distribution Co. | SOP-03 Safety Hazard Response | Version 1.1 Safety Hazard Response Document SOP-03 | Version 1.1 | Effective 2024-02-01 | Status: Current",
-        "character_count": 166,
-        "content_hash": "915306adaa13b19b66b69550069c2c43a9b3b15d0fb30d9c17c591edeb201b14"
+        "text": "GridSense Distribution Co. | SOP-02 Feeder Trip Response | Version 2.0\nFeeder Trip Response\nDocument SOP-02 | Version 2.0 | Effective 2024-06-01 | Status: Current (replaces version 1.0)",
+        "character_count": 185,
+        "content_hash": "d4b4500e680c2e26a09b96d58180713236df807cccd2f0cfcc620031140c2832"
     },
     {
-        "document_id": "SOP-03_safety_hazard_response_v1.1",
-        "title": "SOP-03 safety hazard response v1.1",
+        "document_id": "SOP-02_feeder_trip_response_v2.0",
+        "title": "SOP-02 feeder trip response v2.0",
         "document_type": "SOP",
-        "version": "1.1",
+        "version": "2.0",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
-        "chunk_id": "ded1b8e505aa09074426",
+        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
+        "chunk_id": "5828cb2fa7759c2a655f",
         "chunk_index": 2,
         "section_path": [
-            "2 Immediate steps",
-            "2.1 Tell the caller to keep everyone at least 10 metres away and not to touch the wire or anything in contact"
+            "1. Purpose"
         ],
-        "section_heading": "2.1 Tell the caller to keep everyone at least 10 metres away and not to touch the wire or anything in contact",
+        "section_heading": "1. Purpose",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "with it.",
-        "character_count": 8,
-        "content_hash": "4e368257ed4c74df52ab5bcec1943f83715b9be215856bc529eab70191d600a7"
+        "text": "1. Purpose\n\n1.1 This procedure describes the steps after a distribution feeder trips out. It replaces version 1.0, which is\nwithdrawn.",
+        "character_count": 134,
+        "content_hash": "1cf779331b47b8a3782ef8486db3fe978205620db957d2ffc8c88f65709fa1e6"
     },
     {
-        "document_id": "SOP-03_safety_hazard_response_v1.1",
-        "title": "SOP-03 safety hazard response v1.1",
+        "document_id": "SOP-02_feeder_trip_response_v2.0",
+        "title": "SOP-02 feeder trip response v2.0",
         "document_type": "SOP",
-        "version": "1.1",
+        "version": "2.0",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
-        "chunk_id": "3fc425b51f205194019c",
+        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
+        "chunk_id": "9601dce6f4996db56a84",
         "chunk_index": 3,
         "section_path": [
-            "4 Re-energisation",
-            "4.1 No feeder or transformer involved in a hazard may be re-energised until the crew leader reports the site"
+            "2. Immediate actions"
         ],
-        "section_heading": "4.1 No feeder or transformer involved in a hazard may be re-energised until the crew leader reports the site",
+        "section_heading": "2. Immediate actions",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "clear.",
-        "character_count": 6,
-        "content_hash": "5477fb8b79b209472807d6ae66cd413edbb1878b5d6d44ea9b27c380cf946768"
+        "text": "2. Immediate actions\n\n2.1 Confirm the trip on the monitoring screen and note the protection relay indication.\n2.2 Check whether any safety hazard has been reported on the feeder. If one has, do not re-energise and\nfollow SOP-03.",
+        "character_count": 228,
+        "content_hash": "32de2184512a361f9e47a1a0399fcfccd41b292f594a5e959c04edc1ec945ec3"
     },
     {
-        "document_id": "SOP-03_safety_hazard_response_v1.1",
-        "title": "SOP-03 safety hazard response v1.1",
+        "document_id": "SOP-02_feeder_trip_response_v2.0",
+        "title": "SOP-02 feeder trip response v2.0",
         "document_type": "SOP",
-        "version": "1.1",
+        "version": "2.0",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
-        "chunk_id": "b40a25027f7263e23be9",
+        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
+        "chunk_id": "0505edeb74bd1a1139b5",
         "chunk_index": 4,
         "section_path": [
-            "4 Re-energisation",
-            "4.2 Hazard reports are escalated to a human supervisor immediately and are never closed automatically."
+            "3. Re-energisation"
         ],
-        "section_heading": "4.2 Hazard reports are escalated to a human supervisor immediately and are never closed automatically.",
+        "section_heading": "3. Re-energisation",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 71,
-        "content_hash": "99c87b1d85c72c83da64529ded8e2e967bbcfa4d6cf217bb83616ce143124873"
+        "text": "3. Re-energisation\n\n3.1 If no hazard is reported, a single manual re-energisation may be attempted after 5 minutes, with the shift\nengineer's approval.\n3.2 Automatic re-energisation is no longer used on feeders in urban areas.",
+        "character_count": 226,
+        "content_hash": "2f4b1f32e8cf06d88c7c4204219210ff120f86a8f2e644573bf1cf5713097b2d"
     },
     {
-        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
-        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_id": "SOP-02_feeder_trip_response_v2.0",
+        "title": "SOP-02 feeder trip response v2.0",
         "document_type": "SOP",
-        "version": "1.0",
+        "version": "2.0",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
-        "chunk_id": "d88e7f1d5abfcef5b41e",
+        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
+        "chunk_id": "b986b0753e251b77f260",
+        "chunk_index": 5,
+        "section_path": [
+            "4. If re-energisation fails"
+        ],
+        "section_heading": "4. If re-energisation fails",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "4. If re-energisation fails\n\n4.1 Dispatch a line patrol crew and notify the control room supervisor.\n4.2 Do not attempt a second re-energisation until the patrol confirms the line is clear.",
+        "character_count": 189,
+        "content_hash": "6a5d4dcc3f6c657dfa76af38cde134e7ecdc4bb4824870c3b0f5964f0213535d"
+    },
+    {
+        "document_id": "SOP-02_feeder_trip_response_v2.0",
+        "title": "SOP-02 feeder trip response v2.0",
+        "document_type": "SOP",
+        "version": "2.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-02_feeder_trip_response_v2.0.pdf",
+        "chunk_id": "9c0819a0ce1381231377",
+        "chunk_index": 6,
+        "section_path": [
+            "5. Internal restoration targets"
+        ],
+        "section_heading": "5. Internal restoration targets",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "5. Internal restoration targets\n\n5.1 The internal target to restore supply is 3 hours in urban areas, 4 hours in semi-urban areas and 5 hours in\nrural areas.\n5.2 These internal targets are stricter than the maximum times permitted by STD-01.",
+        "character_count": 241,
+        "content_hash": "d59e04ac34bb6872c7f395bdd254cc6ee04174c12883dc62234411abf5f07777"
+    },
+    {
+        "document_id": "SOP-03_safety_hazard_response_v1.1",
+        "title": "SOP-03 safety hazard response v1.1",
+        "document_type": "SOP",
+        "version": "1.1",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
+        "chunk_id": "22e83d39ef0a551dfdf3",
         "chunk_index": 1,
         "section_path": [],
         "section_heading": null,
@@ -577,67 +560,111 @@
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "GridSense Distribution Co. | SOP-04 Meter Inspection and Suspected Tampering | Version 1.0 Meter Inspection and Suspected Tampering Document SOP-04 | Version 1.0 | Effective 2024-03-01 | Status: Current",
-        "character_count": 202,
-        "content_hash": "1e675b01e387157836857997f2976bd185142ab55b6da7c5ba42026c3d2a2704"
+        "text": "GridSense Distribution Co. | SOP-03 Safety Hazard Response | Version 1.1\nSafety Hazard Response\nDocument SOP-03 | Version 1.1 | Effective 2024-02-01 | Status: Current",
+        "character_count": 166,
+        "content_hash": "63b85e99df8e9cad69be7274371f6a227cba1adef2c4bc72f192049eb40a11d1"
     },
     {
-        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
-        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_id": "SOP-03_safety_hazard_response_v1.1",
+        "title": "SOP-03 safety hazard response v1.1",
         "document_type": "SOP",
-        "version": "1.0",
+        "version": "1.1",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
-        "chunk_id": "1f20ed23e2f7e71cddb7",
+        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
+        "chunk_id": "274513cd1c155298fee3",
         "chunk_index": 2,
         "section_path": [
-            "3 Before the visit",
-            "3.2 A meter with very low use may be legitimately vacant. Check occupancy records before assuming"
+            "1. Principle"
         ],
-        "section_heading": "3.2 A meter with very low use may be legitimately vacant. Check occupancy records before assuming",
+        "section_heading": "1. Principle",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "tampering.",
-        "character_count": 10,
-        "content_hash": "ab59ddf62fdf77fa8af6a80239f3a5b27e7783ec7153d24bb2d36e2d9d138b37"
+        "text": "1. Principle\n\n1.1 Any fallen, sagging or damaged conductor is treated as live until the control room confirms it is isolated.\n1.2 Customer safety takes priority over restoring supply.",
+        "character_count": 183,
+        "content_hash": "e131a6a1ac58ca5b8acab0507e8ade5776a0df44be1584fcf9f72d3ef01aea83"
     },
     {
-        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
-        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_id": "SOP-03_safety_hazard_response_v1.1",
+        "title": "SOP-03 safety hazard response v1.1",
         "document_type": "SOP",
-        "version": "1.0",
+        "version": "1.1",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
-        "chunk_id": "d11991b67884dbf2c857",
+        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
+        "chunk_id": "fdcf1586745ddcd2c4ec",
         "chunk_index": 3,
         "section_path": [
-            "6 Follow-up",
-            "6.2 Record the inspector's identity on every inspection."
+            "2. Immediate steps"
         ],
-        "section_heading": "6.2 Record the inspector's identity on every inspection.",
+        "section_heading": "2. Immediate steps",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 71,
-        "content_hash": "99c87b1d85c72c83da64529ded8e2e967bbcfa4d6cf217bb83616ce143124873"
+        "text": "2. Immediate steps\n\n2.1 Tell the caller to keep everyone at least 10 metres away and not to touch the wire or anything in contact\nwith it.\n2.2 Dispatch a crew within 15 minutes of the report.",
+        "character_count": 191,
+        "content_hash": "5ac8ecb1036ca5906fe966fc2031103763e800809ce5761d109ceacf95f734d1"
     },
     {
-        "document_id": "SOP-05_transformer_overload_and_load_management_v1.0",
-        "title": "SOP-05 transformer overload and load management v1.0",
+        "document_id": "SOP-03_safety_hazard_response_v1.1",
+        "title": "SOP-03 safety hazard response v1.1",
+        "document_type": "SOP",
+        "version": "1.1",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
+        "chunk_id": "01f856aae2c42e800377",
+        "chunk_index": 4,
+        "section_path": [
+            "3. Crew arrival targets"
+        ],
+        "section_heading": "3. Crew arrival targets",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "3. Crew arrival targets\n\n3.1 Target arrival time is 45 minutes in urban areas and 90 minutes in rural areas.\n3.2 If fire or injury is reported, contact the fire service and police at once and record the time.",
+        "character_count": 208,
+        "content_hash": "795defe73214bc5831b956458d7a0ca1a9270e6a1ae91cd6cc2a5fd89002d8a8"
+    },
+    {
+        "document_id": "SOP-03_safety_hazard_response_v1.1",
+        "title": "SOP-03 safety hazard response v1.1",
+        "document_type": "SOP",
+        "version": "1.1",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-03_safety_hazard_response_v1.1.pdf",
+        "chunk_id": "2c47a2bc6fd92a4c1ee2",
+        "chunk_index": 5,
+        "section_path": [
+            "4. Re-energisation"
+        ],
+        "section_heading": "4. Re-energisation",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "4. Re-energisation\n\n4.1 No feeder or transformer involved in a hazard may be re-energised until the crew leader reports the site\nclear.\n4.2 Hazard reports are escalated to a human supervisor immediately and are never closed automatically.",
+        "character_count": 238,
+        "content_hash": "025e85cb51a3fbeb16cc0fe5740f441e964187e7c7c2dd572fc7f342413e636e"
+    },
+    {
+        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
+        "title": "SOP-04 meter inspection and tampering v1.0",
         "document_type": "SOP",
         "version": "1.0",
         "status": "current",
         "effective_date": null,
-        "source_filename": "SOP-05_transformer_overload_and_load_management_v1.0.pdf",
-        "chunk_id": "7cc12ef867ff2f4f980d",
+        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
+        "chunk_id": "83f19160d9208e13675f",
         "chunk_index": 1,
         "section_path": [],
         "section_heading": null,
@@ -646,9 +673,147 @@
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "GridSense Distribution Co. | SOP-05 Transformer Overload and Load Management | Version 1.0 Transformer Overload and Load Management Document SOP-05 | Version 1.0 | Effective 2023-06-01 | Status: Current",
+        "text": "GridSense Distribution Co. | SOP-04 Meter Inspection and Suspected Tampering | Version 1.0\nMeter Inspection and Suspected Tampering\nDocument SOP-04 | Version 1.0 | Effective 2024-03-01 | Status: Current",
         "character_count": 202,
-        "content_hash": "692eb1cd292f2adcfd4b219413bfadfc6fe0079ac1a42173a69ab052d4652ed9"
+        "content_hash": "96c76150aee2510bfdb1796827e1e705bac1501a0d43b34c227484c52515987e"
+    },
+    {
+        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
+        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
+        "chunk_id": "ba721c1370f2698bc38d",
+        "chunk_index": 2,
+        "section_path": [
+            "1. Purpose"
+        ],
+        "section_heading": "1. Purpose",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "1. Purpose\n\n1.1 This procedure covers inspection of meters flagged as possibly tampered, bypassed or faulty.",
+        "character_count": 108,
+        "content_hash": "ef35c80f9fee899c6a38ee215c88a292808ae8e2d6071aa4893c5b5cda5ed851"
+    },
+    {
+        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
+        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
+        "chunk_id": "c2f499a2af0d8ed541b4",
+        "chunk_index": 3,
+        "section_path": [
+            "2. Selection"
+        ],
+        "section_heading": "2. Selection",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "2. Selection\n\n2.1 Inspection lists are compiled weekly. The list length must not exceed the inspection capacity.\n2.2 Each inspection team completes at most 8 inspections per day.",
+        "character_count": 178,
+        "content_hash": "0de9118b0138d2e0e6da34415f9bbdbcde3cde6727698667e526e130dd918e8f"
+    },
+    {
+        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
+        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
+        "chunk_id": "6743bbee7df5819a8e6f",
+        "chunk_index": 4,
+        "section_path": [
+            "3. Before the visit"
+        ],
+        "section_heading": "3. Before the visit",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "3. Before the visit\n\n3.1 Review the meter's consumption history and compare it with similar consumers.\n3.2 A meter with very low use may be legitimately vacant. Check occupancy records before assuming\ntampering.",
+        "character_count": 211,
+        "content_hash": "e7ff939efb9e9d60f4e271a46421da7e95041c14d47d77f2436864391efce88f"
+    },
+    {
+        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
+        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
+        "chunk_id": "186f203fbae7ab9a7bf4",
+        "chunk_index": 5,
+        "section_path": [
+            "4. On site"
+        ],
+        "section_heading": "4. On site",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "4. On site\n\n4.1 Photograph the seals, terminals and display before touching anything.\n4.2 If the customer is absent, record 'access denied' and rebook; do not force entry.",
+        "character_count": 171,
+        "content_hash": "89e7d469daaa21b89674e1073c640a7371eec524c14d4b5c56b19b782e9e27a2"
+    },
+    {
+        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
+        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
+        "chunk_id": "d7152e8a6689a04121a0",
+        "chunk_index": 6,
+        "section_path": [
+            "5. Outcome codes"
+        ],
+        "section_heading": "5. Outcome codes",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "5. Outcome codes\n\n5.1 Record exactly one outcome: confirmed, false positive, no issue or access denied.\n5.2 Outcomes must be entered in the inspection system within 24 hours.",
+        "character_count": 174,
+        "content_hash": "3dc3f1632570daea42ecf1123eb92bdb2b81690dc85f2cb3e41542997d13c575"
+    },
+    {
+        "document_id": "SOP-04_meter_inspection_and_tampering_v1.0",
+        "title": "SOP-04 meter inspection and tampering v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-04_meter_inspection_and_tampering_v1.0.pdf",
+        "chunk_id": "b04a0d5b77e3c0ec8f6c",
+        "chunk_index": 7,
+        "section_path": [
+            "6. Follow-up"
+        ],
+        "section_heading": "6. Follow-up",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "6. Follow-up\n\n6.1 Re-inspect confirmed cases after 30 days.\n6.2 Record the inspector's identity on every inspection.",
+        "character_count": 116,
+        "content_hash": "00b094fc07a6a76fc518aa76242094313e8e5c43ce3854de477fe50783e0a983"
     },
     {
         "document_id": "SOP-05_transformer_overload_and_load_management_v1.0",
@@ -658,21 +823,110 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-05_transformer_overload_and_load_management_v1.0.pdf",
-        "chunk_id": "026bd67fd9eb1e97425b",
-        "chunk_index": 2,
-        "section_path": [
-            "4 Notification",
-            "4.1 Announce planned load shedding at least 30 minutes before it starts, except in an emergency."
-        ],
-        "section_heading": "4.1 Announce planned load shedding at least 30 minutes before it starts, except in an emergency.",
+        "chunk_id": "ed479c5ea7e906b0925b",
+        "chunk_index": 1,
+        "section_path": [],
+        "section_heading": null,
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 71,
-        "content_hash": "99c87b1d85c72c83da64529ded8e2e967bbcfa4d6cf217bb83616ce143124873"
+        "text": "GridSense Distribution Co. | SOP-05 Transformer Overload and Load Management | Version 1.0\nTransformer Overload and Load Management\nDocument SOP-05 | Version 1.0 | Effective 2023-06-01 | Status: Current",
+        "character_count": 202,
+        "content_hash": "a7f98d33e16d3ebe35a9a1c8f1190fa4fde3470e0aeeea7a4383b3f0d7971891"
+    },
+    {
+        "document_id": "SOP-05_transformer_overload_and_load_management_v1.0",
+        "title": "SOP-05 transformer overload and load management v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-05_transformer_overload_and_load_management_v1.0.pdf",
+        "chunk_id": "69f2f48f7b45b04237c2",
+        "chunk_index": 2,
+        "section_path": [
+            "1. Thresholds"
+        ],
+        "section_heading": "1. Thresholds",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "1. Thresholds\n\n1.1 An alert is raised when a transformer loading reaches 80 percent of its rating.\n1.2 Action is required when loading reaches 95 percent.",
+        "character_count": 154,
+        "content_hash": "29df61176ecf87670868e81b07903ed58095f0f77dc80fd4e1bf4faa9018feb6"
+    },
+    {
+        "document_id": "SOP-05_transformer_overload_and_load_management_v1.0",
+        "title": "SOP-05 transformer overload and load management v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-05_transformer_overload_and_load_management_v1.0.pdf",
+        "chunk_id": "a6988cf8b45f1213ea2a",
+        "chunk_index": 3,
+        "section_path": [
+            "2. Actions"
+        ],
+        "section_heading": "2. Actions",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "2. Actions\n\n2.1 First transfer load to a neighbouring feeder if one has capacity.\n2.2 If transfer is not possible, apply temporary load shedding.",
+        "character_count": 145,
+        "content_hash": "a89195ed9d263d00d7542d4e49bf17b3afdab787e3ff41ea5ad807c7aaf8eb86"
+    },
+    {
+        "document_id": "SOP-05_transformer_overload_and_load_management_v1.0",
+        "title": "SOP-05 transformer overload and load management v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-05_transformer_overload_and_load_management_v1.0.pdf",
+        "chunk_id": "0cfc4411b333e85070b3",
+        "chunk_index": 4,
+        "section_path": [
+            "3. Shedding order"
+        ],
+        "section_heading": "3. Shedding order",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "3. Shedding order\n\n3.1 Shed non-critical industrial load first, then commercial load, then residential areas by rotation.\n3.2 Hospitals, water pumping stations and emergency services are never shed.",
+        "character_count": 198,
+        "content_hash": "02a2ad2de5a985ac5703f2c1504ad1613acb7ba08ddd2929d3a220aa05d4a438"
+    },
+    {
+        "document_id": "SOP-05_transformer_overload_and_load_management_v1.0",
+        "title": "SOP-05 transformer overload and load management v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-05_transformer_overload_and_load_management_v1.0.pdf",
+        "chunk_id": "e64119c1743bf7f73e8b",
+        "chunk_index": 5,
+        "section_path": [
+            "4. Notification"
+        ],
+        "section_heading": "4. Notification",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "4. Notification\n\n4.1 Announce planned load shedding at least 30 minutes before it starts, except in an emergency.",
+        "character_count": 113,
+        "content_hash": "e6f25f1ac9a74b56ddeab4b22052e6ac31f8ea65078b94f63b133c917dc80f21"
     },
     {
         "document_id": "SOP-06_planned_maintenance_notification_v1.0",
@@ -682,7 +936,7 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-06_planned_maintenance_notification_v1.0.pdf",
-        "chunk_id": "c2ddac8809ee7d41cc1e",
+        "chunk_id": "fcda5f46d834aeb91438",
         "chunk_index": 1,
         "section_path": [],
         "section_heading": null,
@@ -691,9 +945,9 @@
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "GridSense Distribution Co. | SOP-06 Planned Maintenance Notification | Version 1.0 Planned Maintenance Notification Document SOP-06 | Version 1.0 | Effective 2023-06-01 | Status: Current",
+        "text": "GridSense Distribution Co. | SOP-06 Planned Maintenance Notification | Version 1.0\nPlanned Maintenance Notification\nDocument SOP-06 | Version 1.0 | Effective 2023-06-01 | Status: Current",
         "character_count": 186,
-        "content_hash": "42dbda82da60055a3f8b3312b43695ffd6b6b7c771e7198b6f89473f771d4516"
+        "content_hash": "0b17d0a8c695d02b5bd1bd0b81153f58c47b60c921b4ceebfd29152581768127"
     },
     {
         "document_id": "SOP-06_planned_maintenance_notification_v1.0",
@@ -703,21 +957,20 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-06_planned_maintenance_notification_v1.0.pdf",
-        "chunk_id": "014f789cedef8c7015e1",
+        "chunk_id": "434fc7f39ed1bde6d646",
         "chunk_index": 2,
         "section_path": [
-            "3 Changes",
-            "3.1 If planned work is cancelled or delayed, notify affected consumers at least 2 hours before the original start"
+            "1. Windows"
         ],
-        "section_heading": "3.1 If planned work is cancelled or delayed, notify affected consumers at least 2 hours before the original start",
+        "section_heading": "1. Windows",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "time.",
-        "character_count": 5,
-        "content_hash": "707956c4c8eeb6ec5537b1e76cd78fc8a87d05ee19282e454d7e9e702a22b780"
+        "text": "1. Windows\n\n1.1 Planned maintenance outages are normally scheduled on weekdays between 09:00 and 15:00.",
+        "character_count": 103,
+        "content_hash": "5f43f2f482d9813b74b25a26e8febaa585823630542c461c5f789f7738e6349e"
     },
     {
         "document_id": "SOP-06_planned_maintenance_notification_v1.0",
@@ -727,21 +980,43 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "SOP-06_planned_maintenance_notification_v1.0.pdf",
-        "chunk_id": "4b42d76bff6bb68842e7",
+        "chunk_id": "50ffe263d28d60905669",
         "chunk_index": 3,
         "section_path": [
-            "3 Changes",
-            "3.2 Complaints received during a notified planned outage are acknowledged and linked to the planned work,"
+            "2. Notice"
         ],
-        "section_heading": "3.2 Complaints received during a notified planned outage are acknowledged and linked to the planned work,",
+        "section_heading": "2. Notice",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "not dispatched as faults. Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 97,
-        "content_hash": "c2343fe350a154c30d6f7a2c8bf4fc70db049cf0669eb79e158a5fe3cebd4e68"
+        "text": "2. Notice\n\n2.1 Affected consumers must be notified at least 48 hours in advance.\n2.2 Critical facilities must be notified at least 7 days in advance.",
+        "character_count": 149,
+        "content_hash": "f057b634ace81442556d330860143c2f043d2e189b08cc371a3b9321ee8e0af9"
+    },
+    {
+        "document_id": "SOP-06_planned_maintenance_notification_v1.0",
+        "title": "SOP-06 planned maintenance notification v1.0",
+        "document_type": "SOP",
+        "version": "1.0",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "SOP-06_planned_maintenance_notification_v1.0.pdf",
+        "chunk_id": "2b21c2bb208476d38d6e",
+        "chunk_index": 4,
+        "section_path": [
+            "3. Changes"
+        ],
+        "section_heading": "3. Changes",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "3. Changes\n\n3.1 If planned work is cancelled or delayed, notify affected consumers at least 2 hours before the original start\ntime.\n3.2 Complaints received during a notified planned outage are acknowledged and linked to the planned work,\nnot dispatched as faults.",
+        "character_count": 263,
+        "content_hash": "c6255028fac705c885644c89068b9f38b6c743ba98563e449b95052bd01969c8"
     },
     {
         "document_id": "STD-01_service_standards",
@@ -751,7 +1026,7 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "STD-01_service_standards.pdf",
-        "chunk_id": "ed2968f79477c505c49f",
+        "chunk_id": "6d59217d676a5d46b4d3",
         "chunk_index": 1,
         "section_path": [],
         "section_heading": null,
@@ -760,9 +1035,9 @@
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "GridSense Distribution Co. | STD-01 Service Standards | Version 1.0 Service Standards Document STD-01 | Version 1.0 | Effective 2023-01-01 | Status: Current",
+        "text": "GridSense Distribution Co. | STD-01 Service Standards | Version 1.0\nService Standards\nDocument STD-01 | Version 1.0 | Effective 2023-01-01 | Status: Current",
         "character_count": 156,
-        "content_hash": "ea7fa591d1ec28e200ff4396811e929e11b30a4892285bf36d69a01e63bf0d1d"
+        "content_hash": "8d5b6b3da14e698673ecc4e9e3cfdccced4bef95873baf183989a725d4d94e0b"
     },
     {
         "document_id": "STD-01_service_standards",
@@ -772,21 +1047,20 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "STD-01_service_standards.pdf",
-        "chunk_id": "c91a34ca55dcdb27a9ac",
+        "chunk_id": "40c43fc5857c480e7995",
         "chunk_index": 2,
         "section_path": [
-            "1 Restoration",
-            "1.1 The maximum permitted time to restore supply after an unplanned outage is 3 hours in urban areas, 4"
+            "1. Restoration"
         ],
-        "section_heading": "1.1 The maximum permitted time to restore supply after an unplanned outage is 3 hours in urban areas, 4",
+        "section_heading": "1. Restoration",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "hours in semi-urban areas and 6 hours in rural areas.",
-        "character_count": 53,
-        "content_hash": "323789df9810cf06a348e1bfcf2711d06142ee5106cbbcc7385ddddbe59180e9"
+        "text": "1. Restoration\n\n1.1 The maximum permitted time to restore supply after an unplanned outage is 3 hours in urban areas, 4\nhours in semi-urban areas and 6 hours in rural areas.",
+        "character_count": 173,
+        "content_hash": "005244a37378a60c1b1f063cc6ab162d020833b7f410df47bebc186c14f163c6"
     },
     {
         "document_id": "STD-01_service_standards",
@@ -796,20 +1070,65 @@
         "status": "current",
         "effective_date": null,
         "source_filename": "STD-01_service_standards.pdf",
-        "chunk_id": "f6766d01cdc3c242567a",
+        "chunk_id": "8f320310e7315b6ee99b",
         "chunk_index": 3,
         "section_path": [
-            "4 Notice of planned outages",
-            "4.1 Consumers must be given at least 48 hours notice of a planned outage."
+            "2. Complaints"
         ],
-        "section_heading": "4.1 Consumers must be given at least 48 hours notice of a planned outage.",
+        "section_heading": "2. Complaints",
         "page_numbers": [
             1
         ],
         "page_start": 1,
         "page_end": 1,
-        "text": "Fictional training document. Not a real regulation or procedure. Page 1",
-        "character_count": 71,
-        "content_hash": "99c87b1d85c72c83da64529ded8e2e967bbcfa4d6cf217bb83616ce143124873"
+        "text": "2. Complaints\n\n2.1 Every complaint is acknowledged within 10 minutes.\n2.2 Billing complaints must be resolved within 15 working days.",
+        "character_count": 133,
+        "content_hash": "1085be38fe4e5cfef986a730d510070613fadf81dc4a508357d33c2b47509fff"
+    },
+    {
+        "document_id": "STD-01_service_standards",
+        "title": "STD-01 service standards",
+        "document_type": "STANDARD",
+        "version": "unknown",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "STD-01_service_standards.pdf",
+        "chunk_id": "3a48f2e70a45093c5009",
+        "chunk_index": 4,
+        "section_path": [
+            "3. Safety"
+        ],
+        "section_heading": "3. Safety",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "3. Safety\n\n3.1 Safety hazard reports must be responded to within 15 minutes.",
+        "character_count": 76,
+        "content_hash": "d63ceb33a81e944d830ebb796ffd3dcccb2dfbb11f097a60c9503e6543692dc0"
+    },
+    {
+        "document_id": "STD-01_service_standards",
+        "title": "STD-01 service standards",
+        "document_type": "STANDARD",
+        "version": "unknown",
+        "status": "current",
+        "effective_date": null,
+        "source_filename": "STD-01_service_standards.pdf",
+        "chunk_id": "773524a0e72a371c596b",
+        "chunk_index": 5,
+        "section_path": [
+            "4. Notice of planned outages"
+        ],
+        "section_heading": "4. Notice of planned outages",
+        "page_numbers": [
+            1
+        ],
+        "page_start": 1,
+        "page_end": 1,
+        "text": "4. Notice of planned outages\n\n4.1 Consumers must be given at least 48 hours notice of a planned outage.",
+        "character_count": 103,
+        "content_hash": "9aee09f334e9e930c9af2498219afcdcdeb50cc95b808cd0d6afd8d270dcdd90"
     }
 ]

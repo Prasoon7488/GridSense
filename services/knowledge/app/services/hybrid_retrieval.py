@@ -9,14 +9,13 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
 
-# ---------------------------------------------------------
-# 1. Configuration
-# ---------------------------------------------------------
+# =========================================================
+# 1. CONFIGURATION
+# =========================================================
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 RRF_K = 60
-
 DEFAULT_TOP_K = 5
 
 KNOWLEDGE_DIR = Path(__file__).resolve().parents[2]
@@ -51,20 +50,21 @@ INDEX_DIR = (
 FAISS_FILE = INDEX_DIR / "faiss.index"
 
 RETRIEVAL_MANIFEST_FILE = (
-    INDEX_DIR / "retrieval_manifest.json"
+    INDEX_DIR
+    / "retrieval_manifest.json"
 )
 
 
-# ---------------------------------------------------------
-# 2. Text tokenization for BM25
-# ---------------------------------------------------------
+# =========================================================
+# 2. TEXT TOKENIZATION
+# =========================================================
 
 def tokenize(text: str) -> list[str]:
     """
-    Convert text into lowercase word tokens.
+    Convert text into lowercase tokens.
 
-    Keeps technical terms and numbers such as:
-    feeder, SOP-02, 95, 5, transformer.
+    Preserve technical terms such as:
+    SOP-02, 95%, 5 minutes, transformer.
     """
 
     return re.findall(
@@ -73,150 +73,214 @@ def tokenize(text: str) -> list[str]:
     )
 
 
-# ---------------------------------------------------------
-# 3. Load source data
-# ---------------------------------------------------------
+# =========================================================
+# 3. CREATE COMPLETE SEARCHABLE TEXT
+# =========================================================
 
-def load_source_data():
+def get_searchable_text(chunk: dict) -> str:
     """
-    Load chunks, vectors and the embedding manifest.
+    Combine metadata and actual chunk content.
 
-    Vector positions are matched using chunk IDs rather
-    than assuming independently loaded files are aligned.
+    This is important because headings and their content
+    may have been separated during PDF chunking.
     """
+
+    section_path = " ".join(
+        chunk.get("section_path", [])
+    )
+
+    page_numbers = " ".join(
+        str(page)
+        for page in chunk.get("page_numbers", [])
+    )
+
+    searchable_text = " ".join([
+        chunk.get("document_id", ""),
+        chunk.get("title", ""),
+        chunk.get("document_type", ""),
+        chunk.get("version", ""),
+        chunk.get("status", ""),
+        section_path,
+        chunk.get("section_heading") or "",
+        chunk.get("text", ""),
+        page_numbers
+    ])
+
+    return re.sub(
+        r"\s+",
+        " ",
+        searchable_text
+    ).strip()
+
+
+# =========================================================
+# 4. LOAD ORIGINAL CHUNKS
+# =========================================================
+
+def load_chunks():
+
+    if not CHUNKS_FILE.exists():
+        raise FileNotFoundError(
+            f"Chunks file not found: {CHUNKS_FILE}"
+        )
 
     with CHUNKS_FILE.open(
         "r",
         encoding="utf-8"
     ) as file:
+
         chunks = json.load(file)
 
-    vectors = np.load(VECTORS_FILE)
-
-    with EMBEDDING_MANIFEST_FILE.open(
-        "r",
-        encoding="utf-8"
-    ) as file:
-        embedding_manifest = json.load(file)
-
-    if vectors.shape[0] != len(
-        embedding_manifest["chunks"]
-    ):
+    if not isinstance(chunks, list):
         raise ValueError(
-            "Vector count does not match embedding manifest!"
+            "chunks.json must contain a JSON list."
         )
 
-    chunk_by_id = {
-        chunk["chunk_id"]: chunk
+    chunk_ids = [
+        chunk["chunk_id"]
         for chunk in chunks
-    }
+    ]
 
-    if len(chunk_by_id) != len(chunks):
-        raise ValueError("Duplicate chunk IDs found!")
-
-    ordered_records = []
-
-    for item in sorted(
-        embedding_manifest["chunks"],
-        key=lambda x: x["vector_index"]
-    ):
-        chunk_id = item["chunk_id"]
-
-        if chunk_id not in chunk_by_id:
-            raise ValueError(
-                f"Chunk missing from chunks.json: {chunk_id}"
-            )
-
-        chunk = chunk_by_id[chunk_id]
-
-        if chunk["status"] != item["status"]:
-            raise ValueError(
-                f"Status mismatch for chunk: {chunk_id}"
-            )
-
-        ordered_records.append(chunk)
-
-    if len(ordered_records) != len(chunks):
+    if len(chunk_ids) != len(set(chunk_ids)):
         raise ValueError(
-            "Embedding manifest and chunks.json differ!"
+            "Duplicate chunk IDs found."
         )
 
-    return ordered_records, vectors
+    return chunks
 
 
-# ---------------------------------------------------------
-# 4. Build the current-document search index
-# ---------------------------------------------------------
+# =========================================================
+# 5. BUILD EMBEDDINGS AND FAISS INDEX
+# =========================================================
 
 def build_search_index():
-    """
-    Create:
-        1. FAISS vector index
-        2. Retrieval manifest containing current chunks
 
-    Superseded documents are excluded from the default
-    operational search index.
-    """
+    print("\nLoading original chunks...")
 
-    chunks, vectors = load_source_data()
+    all_chunks = load_chunks()
 
-    current_positions = [
-        index
-        for index, chunk in enumerate(chunks)
-        if chunk["status"] == "current"
-    ]
-
+    # Only current documents are searchable.
     current_chunks = [
-        chunks[index]
-        for index in current_positions
+        chunk
+        for chunk in all_chunks
+        if chunk.get("status") == "current"
     ]
 
-    current_vectors = vectors[current_positions]
+    if not current_chunks:
+        raise ValueError(
+            "No current chunks available."
+        )
 
-    if len(current_chunks) == 0:
-        raise ValueError("No current documents found!")
-
-    # Check vectors before indexing.
-    if not np.isfinite(current_vectors).all():
-        raise ValueError("Vectors contain NaN or infinity!")
-
-    # FAISS inner-product index.
-    dimension = current_vectors.shape[1]
-
-    faiss_index = faiss.IndexFlatIP(dimension)
-
-    faiss_index.add(
-        current_vectors.astype(np.float32)
+    print("Total chunks:", len(all_chunks))
+    print("Current chunks:", len(current_chunks))
+    print(
+        "Excluded superseded chunks:",
+        len(all_chunks) - len(current_chunks)
     )
 
-    # Create BM25 corpus from the same current chunks.
-    tokenized_corpus = [
-        tokenize(chunk["text"])
+    # Create complete text for every chunk.
+    searchable_texts = [
+        get_searchable_text(chunk)
         for chunk in current_chunks
     ]
 
-    if any(not tokens for tokens in tokenized_corpus):
+    if any(not text.strip() for text in searchable_texts):
         raise ValueError(
-            "At least one current chunk has no searchable tokens!"
+            "Some chunks have empty searchable text."
         )
 
-    # Save index and metadata.
+    # Load embedding model.
+    print("\nLoading embedding model...")
+
+    model = SentenceTransformer(MODEL_NAME)
+
+    # Generate embeddings from complete searchable text.
+    print("\nGenerating embeddings...")
+
+    vectors = model.encode(
+        searchable_texts,
+        convert_to_numpy=True,
+        normalize_embeddings=True,
+        show_progress_bar=True
+    )
+
+    vectors = np.asarray(
+        vectors,
+        dtype=np.float32
+    )
+
+    if not np.isfinite(vectors).all():
+        raise ValueError(
+            "Embeddings contain NaN or infinity."
+        )
+
+    # Create storage directories.
+    VECTORS_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
     INDEX_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
+
+    # Save vectors.
+    np.save(
+        VECTORS_FILE,
+        vectors
+    )
+
+    # Create embedding manifest.
+    embedding_manifest = {
+        "model_name": MODEL_NAME,
+        "embedding_dimension": int(vectors.shape[1]),
+        "number_of_vectors": len(vectors),
+        "text_source": "complete_searchable_text",
+        "chunks": [
+            {
+                "chunk_id": chunk["chunk_id"],
+                "vector_index": index,
+                "status": chunk["status"]
+            }
+            for index, chunk in enumerate(current_chunks)
+        ]
+    }
+
+    with EMBEDDING_MANIFEST_FILE.open(
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            embedding_manifest,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
+
+    # Build FAISS index.
+    dimension = vectors.shape[1]
+
+    faiss_index = faiss.IndexFlatIP(
+        dimension
+    )
+
+    faiss_index.add(vectors)
 
     faiss.write_index(
         faiss_index,
         str(FAISS_FILE)
     )
 
+    # Save retrieval manifest.
     retrieval_manifest = {
         "model_name": MODEL_NAME,
-        "embedding_dimension": dimension,
+        "embedding_dimension": int(dimension),
         "index_type": "IndexFlatIP",
         "similarity": "cosine_similarity_for_normalized_vectors",
         "document_filter": "current_only",
+        "text_source": "complete_searchable_text",
         "number_of_chunks": len(current_chunks),
         "chunks": current_chunks
     }
@@ -225,6 +289,7 @@ def build_search_index():
         "w",
         encoding="utf-8"
     ) as file:
+
         json.dump(
             retrieval_manifest,
             file,
@@ -232,42 +297,40 @@ def build_search_index():
             ensure_ascii=False
         )
 
-    print("\n-------------------------------")
-    print("SEARCH INDEX CREATED")
-    print("-------------------------------")
+    print("\n===================================")
+    print("GRID SENSE SEARCH INDEX CREATED")
+    print("===================================")
 
-    print("Original chunks:", len(chunks))
+    print("Original chunks:", len(all_chunks))
     print("Current chunks:", len(current_chunks))
-    print(
-        "Excluded superseded chunks:",
-        len(chunks) - len(current_chunks)
-    )
     print("Vector dimensions:", dimension)
+    print("FAISS vectors:", faiss_index.ntotal)
+
+    print("Vectors saved:", VECTORS_FILE)
+    print("Embedding manifest:", EMBEDDING_MANIFEST_FILE)
     print("FAISS index:", FAISS_FILE)
     print("Retrieval manifest:", RETRIEVAL_MANIFEST_FILE)
 
     return faiss_index, current_chunks
 
 
-# ---------------------------------------------------------
-# 5. Load search index for retrieval
-# ---------------------------------------------------------
+# =========================================================
+# 6. LOAD SEARCH RESOURCES
+# =========================================================
 
 def load_search_resources():
-    """
-    Load the saved FAISS index, metadata, embedding model
-    and BM25 index.
-    """
 
     if not FAISS_FILE.exists():
         raise FileNotFoundError(
-            "FAISS index missing. Run build_search_index.py first."
+            "FAISS index missing. Build the index first."
         )
 
     if not RETRIEVAL_MANIFEST_FILE.exists():
         raise FileNotFoundError(
             "Retrieval manifest missing."
         )
+
+    print("Loading FAISS index...")
 
     faiss_index = faiss.read_index(
         str(FAISS_FILE)
@@ -277,35 +340,51 @@ def load_search_resources():
         "r",
         encoding="utf-8"
     ) as file:
+
         manifest = json.load(file)
 
     if manifest["model_name"] != MODEL_NAME:
         raise ValueError(
-            "Embedding model mismatch between index and query model!"
+            "Embedding model mismatch."
         )
 
     chunks = manifest["chunks"]
 
     if faiss_index.ntotal != len(chunks):
         raise ValueError(
-            "FAISS vector count does not match manifest!"
+            "FAISS vector count does not match chunks."
         )
+
+    print("Loading embedding model...")
 
     model = SentenceTransformer(MODEL_NAME)
 
+    # BM25 uses exactly the same searchable text as FAISS.
     tokenized_corpus = [
-        tokenize(chunk["text"])
+        tokenize(get_searchable_text(chunk))
         for chunk in chunks
     ]
 
+    if any(not tokens for tokens in tokenized_corpus):
+        raise ValueError(
+            "Empty searchable text found in BM25 corpus."
+        )
+
     bm25 = BM25Okapi(tokenized_corpus)
 
-    return faiss_index, chunks, model, bm25
+    print("Search resources loaded successfully.")
+
+    return (
+        faiss_index,
+        chunks,
+        model,
+        bm25
+    )
 
 
-# ---------------------------------------------------------
-# 6. Dense retrieval using FAISS
-# ---------------------------------------------------------
+# =========================================================
+# 7. DENSE SEARCH
+# =========================================================
 
 def dense_search(
     query_vector,
@@ -313,9 +392,6 @@ def dense_search(
     chunks,
     top_k
 ):
-    """
-    Find semantically similar chunks.
-    """
 
     query_vector = np.asarray(
         query_vector,
@@ -333,6 +409,7 @@ def dense_search(
         zip(scores[0], indices[0]),
         start=1
     ):
+
         if index < 0:
             continue
 
@@ -345,9 +422,9 @@ def dense_search(
     return results
 
 
-# ---------------------------------------------------------
-# 7. Keyword retrieval using BM25
-# ---------------------------------------------------------
+# =========================================================
+# 8. KEYWORD SEARCH
+# =========================================================
 
 def keyword_search(
     query,
@@ -355,9 +432,6 @@ def keyword_search(
     chunks,
     top_k
 ):
-    """
-    Find chunks using keyword relevance.
-    """
 
     query_tokens = tokenize(query)
 
@@ -374,7 +448,6 @@ def keyword_search(
 
         score = float(scores[index])
 
-        # Skip chunks with no keyword relevance.
         if score <= 0:
             continue
 
@@ -390,28 +463,22 @@ def keyword_search(
     return results
 
 
-# ---------------------------------------------------------
-# 8. Reciprocal Rank Fusion
-# ---------------------------------------------------------
+# =========================================================
+# 9. RECIPROCAL RANK FUSION
+# =========================================================
 
 def reciprocal_rank_fusion(
     dense_results,
     keyword_results,
     k=RRF_K
 ):
-    """
-    Combine dense and keyword rankings.
-
-    A chunk appearing in both lists gets contributions
-    from both retrieval methods.
-    """
 
     combined = {}
 
+    # Dense results.
     for result in dense_results:
 
         chunk = result["chunk"]
-
         chunk_id = chunk["chunk_id"]
 
         combined.setdefault(
@@ -438,10 +505,10 @@ def reciprocal_rank_fusion(
             result["dense_rank"]
         )
 
+    # Keyword results.
     for result in keyword_results:
 
         chunk = result["chunk"]
-
         chunk_id = chunk["chunk_id"]
 
         combined.setdefault(
@@ -475,9 +542,9 @@ def reciprocal_rank_fusion(
     )
 
 
-# ---------------------------------------------------------
-# 9. Complete hybrid search
-# ---------------------------------------------------------
+# =========================================================
+# 10. COMPLETE HYBRID SEARCH
+# =========================================================
 
 def search_documents(
     query,
@@ -485,23 +552,22 @@ def search_documents(
     chunks,
     model,
     bm25,
-    top_k=5
+    top_k=DEFAULT_TOP_K
 ):
-    """
-    Run dense retrieval, keyword retrieval and RRF.
-    """
 
     if not query or not query.strip():
-        raise ValueError("Query cannot be empty!")
+        raise ValueError(
+            "Query cannot be empty."
+        )
 
-    # Embed engineer's question.
+    # Create query embedding.
     query_vector = model.encode(
         query,
         convert_to_numpy=True,
         normalize_embeddings=True
     )
 
-    # Retrieve from both systems.
+    # FAISS retrieval.
     dense_results = dense_search(
         query_vector,
         faiss_index,
@@ -509,6 +575,7 @@ def search_documents(
         top_k=top_k
     )
 
+    # BM25 retrieval.
     keyword_results = keyword_search(
         query,
         bm25,
@@ -516,10 +583,57 @@ def search_documents(
         top_k=top_k
     )
 
-    # Combine rankings.
+    # Combine both retrieval methods.
     final_results = reciprocal_rank_fusion(
         dense_results,
         keyword_results
     )
 
     return final_results[:top_k]
+
+
+# =========================================================
+# 11. OPTIONAL RETRIEVAL TEST
+# =========================================================
+
+if __name__ == "__main__":
+
+    faiss_index, chunks, model, bm25 = (
+        load_search_resources()
+    )
+
+    question = (
+        "What steps must be followed before and after "
+        "re-energising a feeder following a trip?"
+    )
+
+    results = search_documents(
+        query=question,
+        faiss_index=faiss_index,
+        chunks=chunks,
+        model=model,
+        bm25=bm25,
+        top_k=10
+    )
+
+    print("\n========== RETRIEVAL RESULTS ==========\n")
+
+    for rank, result in enumerate(
+        results,
+        start=1
+    ):
+
+        chunk = result["chunk"]
+
+        print(f"\n---------- RESULT {rank} ----------")
+        print("Document:", chunk["document_id"])
+        print("Version:", chunk["version"])
+        print("Status:", chunk["status"])
+        print("Section:", chunk.get("section_heading"))
+        print("Page:", chunk["page_numbers"])
+        print("RRF score:", result["rrf_score"])
+        print("Dense rank:", result["dense_rank"])
+        print("BM25 rank:", result["bm25_rank"])
+        print("Text:", chunk["text"])
+
+    print("\n======================================\n")
