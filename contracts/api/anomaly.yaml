@@ -118,6 +118,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
       parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema: {type: string, format: uuid}
+        description: Reuse the same UUID to retry one submission.
       - name: meter_id
         in: path
         required: true
@@ -191,6 +196,7 @@ components:
         features:
           type: object
     FeedbackIn:
+      required: [outcome, inspector]
       type: object
       properties:
         outcome:

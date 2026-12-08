@@ -1,0 +1,32 @@
+
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+
+# PDF processing
+pymupdf
+
+# Embeddings and vector search
+sentence-transformers
+faiss-cpu
+rank-bm25
+
+# LLM provider
+groq
+python-dotenv
+
+# HTTP communication
+httpx
+
+# Database support
+sqlalchemy
+psycopg[binary]
+
+# Testing
+pytest
+pytest-asyncio
+
+sentence-transformers
+numpy

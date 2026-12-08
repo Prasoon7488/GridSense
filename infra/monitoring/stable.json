@@ -1,0 +1,42 @@
+[
+  {
+    "recent_load_kw": 80,
+    "prediction_kw": 95,
+    "actual_kw": 80
+  },
+  {
+    "recent_load_kw": 85,
+    "prediction_kw": 95,
+    "actual_kw": 85
+  },
+  {
+    "recent_load_kw": 90,
+    "prediction_kw": 95,
+    "actual_kw": 90
+  },
+  {
+    "recent_load_kw": 95,
+    "prediction_kw": 95,
+    "actual_kw": 95
+  },
+  {
+    "recent_load_kw": 100,
+    "prediction_kw": 95,
+    "actual_kw": 100
+  },
+  {
+    "recent_load_kw": 105,
+    "prediction_kw": 95,
+    "actual_kw": 105
+  },
+  {
+    "recent_load_kw": 110,
+    "prediction_kw": 95,
+    "actual_kw": 110
+  },
+  {
+    "recent_load_kw": 115,
+    "prediction_kw": 95,
+    "actual_kw": 115
+  }
+]

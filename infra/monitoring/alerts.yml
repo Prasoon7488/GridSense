@@ -1,0 +1,11 @@
+groups:
+  - name: synthetic-forecast
+    rules:
+      - alert: GridSenseInputDrift
+        expr: gridsense_input_psi >= on(job,instance) gridsense_psi_limit
+        annotations:
+          summary: Synthetic recent-load distribution shifted
+      - alert: GridSenseForecastError
+        expr: gridsense_forecast_wape >= on(job,instance) gridsense_wape_limit
+        annotations:
+          summary: Synthetic forecast error exceeded its budget

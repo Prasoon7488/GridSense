@@ -1,0 +1,65 @@
+name: Serving release
+on:
+  pull_request:
+    paths:
+      - 'infra/deploy/**'
+      - 'infra/lifecycle/**'
+      - 'infra/compose.lifecycle.yaml'
+      - 'infra/compose.mlflow.yaml'
+      - '.github/workflows/serving.yaml'
+  push:
+    branches: [main]
+    paths:
+      - 'infra/deploy/**'
+      - '.github/workflows/serving.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GIT_COMMIT: ${{ github.sha }}
+      COMPOSE_FILE: infra/compose.mlflow.yaml:infra/compose.lifecycle.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build revision-tagged image
+        run: docker build --label org.opencontainers.image.revision="$GIT_COMMIT" -t gridsense-serving:"$GIT_COMMIT" infra/deploy
+      - name: Start registry and training environment
+        run: |
+          docker compose build lifecycle
+          docker compose up -d --wait mlflow prefect
+      - name: Deploy version one and exercise rollback from version two
+        run: python infra/deploy/check_release.py
+      - name: Export verified image for publishing
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: docker save gridsense-serving:"$GIT_COMMIT" | gzip > "$RUNNER_TEMP/serving.tar.gz"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: verified-serving-image
+          path: ${{ runner.temp }}/serving.tar.gz
+          retention-days: 1
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-serving-image
+      - name: Publish tested image to GHCR
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker load -i serving.tar.gz
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/serving:${GITHUB_SHA}"
+          docker tag "gridsense-serving:${GITHUB_SHA}" "$image"
+          echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"

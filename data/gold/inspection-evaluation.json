@@ -1,0 +1,205 @@
+{
+  "summary": {
+    "inspections": 84,
+    "scored": 21,
+    "confirmed": 5,
+    "eligible": 29,
+    "outside_test_window": 55,
+    "eligible_unscored": 8,
+    "average_precision": 0.18830424477483299,
+    "positive_rate": 0.23809523809523808,
+    "precision_at_3": 0.0,
+    "recall_at_3": 0.0,
+    "precision_at_5": 0.0,
+    "recall_at_5": 0.0,
+    "precision_at_10": 0.1,
+    "recall_at_10": 0.2
+  },
+  "test_window": [
+    "2024-08-01T00:00:00+05:30",
+    "2024-09-30T23:30:00+05:30"
+  ],
+  "eligible_unscored": [
+    {
+      "inspection": "I0002",
+      "reason": "Meter or historical readings not found"
+    },
+    {
+      "inspection": "I0036",
+      "reason": "Meter or historical readings not found"
+    },
+    {
+      "inspection": "I0048",
+      "reason": "Meter or historical readings not found"
+    },
+    {
+      "inspection": "I0049",
+      "reason": "Meter or historical readings not found"
+    },
+    {
+      "inspection": "I0056",
+      "reason": "Meter or historical readings not found"
+    },
+    {
+      "inspection": "I0063",
+      "reason": "Meter or historical readings not found"
+    },
+    {
+      "inspection": "I0072",
+      "reason": "Meter or historical readings not found"
+    },
+    {
+      "inspection": "I0077",
+      "reason": "Meter or historical readings not found"
+    }
+  ],
+  "ranking": [
+    {
+      "inspection": "I0068",
+      "meter": "M000004",
+      "date": "2024-08-28",
+      "score": 0.5101,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0060",
+      "meter": "M000130",
+      "date": "2024-09-18",
+      "score": 0.4976,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0035",
+      "meter": "M000045",
+      "date": "2024-09-21",
+      "score": 0.4954,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0062",
+      "meter": "M000033",
+      "date": "2024-09-22",
+      "score": 0.4921,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0080",
+      "meter": "M000127",
+      "date": "2024-09-17",
+      "score": 0.4913,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0043",
+      "meter": "M000012",
+      "date": "2024-09-22",
+      "score": 0.4898,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0078",
+      "meter": "M000101",
+      "date": "2024-08-11",
+      "score": 0.4858,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0021",
+      "meter": "M000137",
+      "date": "2024-09-14",
+      "score": 0.4772,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0018",
+      "meter": "M000438",
+      "date": "2024-09-08",
+      "score": 0.4706,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0084",
+      "meter": "M000306",
+      "date": "2024-08-05",
+      "score": 0.4289,
+      "confirmed": 1
+    },
+    {
+      "inspection": "I0082",
+      "meter": "M000133",
+      "date": "2024-08-16",
+      "score": 0.4267,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0065",
+      "meter": "M000116",
+      "date": "2024-08-28",
+      "score": 0.4036,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0033",
+      "meter": "M000227",
+      "date": "2024-09-01",
+      "score": 0.2685,
+      "confirmed": 1
+    },
+    {
+      "inspection": "I0012",
+      "meter": "M000105",
+      "date": "2024-09-15",
+      "score": 0.2458,
+      "confirmed": 1
+    },
+    {
+      "inspection": "I0026",
+      "meter": "M000284",
+      "date": "2024-08-30",
+      "score": 0.2049,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0022",
+      "meter": "M000275",
+      "date": "2024-08-23",
+      "score": 0.1858,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0040",
+      "meter": "M000181",
+      "date": "2024-08-07",
+      "score": 0.18,
+      "confirmed": 1
+    },
+    {
+      "inspection": "I0005",
+      "meter": "M000176",
+      "date": "2024-08-28",
+      "score": 0.1774,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0011",
+      "meter": "M000053",
+      "date": "2024-09-02",
+      "score": 0.1498,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0047",
+      "meter": "M000226",
+      "date": "2024-08-17",
+      "score": 0.1185,
+      "confirmed": 0
+    },
+    {
+      "inspection": "I0006",
+      "meter": "M000346",
+      "date": "2024-09-11",
+      "score": 0.0,
+      "confirmed": 1
+    }
+  ]
+}

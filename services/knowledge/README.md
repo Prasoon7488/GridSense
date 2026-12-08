@@ -41,3 +41,20 @@ services/knowledge/
   pyproject.toml
   README.md   (replace this file with your own once you start)
 ```
+
+## Run the Knowledge API locally on Windows
+
+From the repository root, install the service environment once:
+
+```powershell
+python -m venv services/knowledge/.venv
+services/knowledge/.venv/Scripts/python.exe -m pip install -r services/knowledge/requirements.txt
+```
+
+Set `GROQ_API_KEY` in the git-ignored `services/knowledge/.env`. The local API searches the supplied index and sends the question and retrieved passages to Groq for answer generation. Start the API from the repository root:
+
+```powershell
+services/knowledge/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir services/knowledge --host 127.0.0.1 --port 8002
+```
+
+The console uses port 8002 for Knowledge. The API documentation is available at `http://127.0.0.1:8002/docs`.

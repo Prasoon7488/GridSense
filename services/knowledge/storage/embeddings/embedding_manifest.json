@@ -1,0 +1,173 @@
+{
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "number_of_vectors": 33,
+    "text_source": "complete_searchable_text",
+    "chunks": [
+        {
+            "chunk_id": "542109d68bfc4a2f567d",
+            "vector_index": 0,
+            "status": "current"
+        },
+        {
+            "chunk_id": "83147701a4294c2d4c96",
+            "vector_index": 1,
+            "status": "current"
+        },
+        {
+            "chunk_id": "90fc1b6772f7176bad53",
+            "vector_index": 2,
+            "status": "current"
+        },
+        {
+            "chunk_id": "0bfa301612a3e32ca974",
+            "vector_index": 3,
+            "status": "current"
+        },
+        {
+            "chunk_id": "35ab8741cd489cabcb01",
+            "vector_index": 4,
+            "status": "current"
+        },
+        {
+            "chunk_id": "4f735c6224127f308ed6",
+            "vector_index": 5,
+            "status": "current"
+        },
+        {
+            "chunk_id": "0d8b22d05283be35c6bb",
+            "vector_index": 6,
+            "status": "current"
+        },
+        {
+            "chunk_id": "af50483423a257908800",
+            "vector_index": 7,
+            "status": "current"
+        },
+        {
+            "chunk_id": "8d2014830863c86ba2d2",
+            "vector_index": 8,
+            "status": "current"
+        },
+        {
+            "chunk_id": "236cec32cd1c6a94b6bd",
+            "vector_index": 9,
+            "status": "current"
+        },
+        {
+            "chunk_id": "48689541324ccbfd88df",
+            "vector_index": 10,
+            "status": "current"
+        },
+        {
+            "chunk_id": "87a6bfe54fc279840100",
+            "vector_index": 11,
+            "status": "current"
+        },
+        {
+            "chunk_id": "9081cf32d425b68acf8a",
+            "vector_index": 12,
+            "status": "current"
+        },
+        {
+            "chunk_id": "c43d240917e1a9a52a58",
+            "vector_index": 13,
+            "status": "current"
+        },
+        {
+            "chunk_id": "a21d019145eecccb8467",
+            "vector_index": 14,
+            "status": "current"
+        },
+        {
+            "chunk_id": "423b81ed824f0a9a7c67",
+            "vector_index": 15,
+            "status": "current"
+        },
+        {
+            "chunk_id": "e908765d35658adca77b",
+            "vector_index": 16,
+            "status": "current"
+        },
+        {
+            "chunk_id": "a5dc0e4f062e96d706a1",
+            "vector_index": 17,
+            "status": "current"
+        },
+        {
+            "chunk_id": "a5732967d49c4eff48fc",
+            "vector_index": 18,
+            "status": "current"
+        },
+        {
+            "chunk_id": "ded1b8e505aa09074426",
+            "vector_index": 19,
+            "status": "current"
+        },
+        {
+            "chunk_id": "3fc425b51f205194019c",
+            "vector_index": 20,
+            "status": "current"
+        },
+        {
+            "chunk_id": "b40a25027f7263e23be9",
+            "vector_index": 21,
+            "status": "current"
+        },
+        {
+            "chunk_id": "d88e7f1d5abfcef5b41e",
+            "vector_index": 22,
+            "status": "current"
+        },
+        {
+            "chunk_id": "1f20ed23e2f7e71cddb7",
+            "vector_index": 23,
+            "status": "current"
+        },
+        {
+            "chunk_id": "d11991b67884dbf2c857",
+            "vector_index": 24,
+            "status": "current"
+        },
+        {
+            "chunk_id": "7cc12ef867ff2f4f980d",
+            "vector_index": 25,
+            "status": "current"
+        },
+        {
+            "chunk_id": "026bd67fd9eb1e97425b",
+            "vector_index": 26,
+            "status": "current"
+        },
+        {
+            "chunk_id": "c2ddac8809ee7d41cc1e",
+            "vector_index": 27,
+            "status": "current"
+        },
+        {
+            "chunk_id": "014f789cedef8c7015e1",
+            "vector_index": 28,
+            "status": "current"
+        },
+        {
+            "chunk_id": "4b42d76bff6bb68842e7",
+            "vector_index": 29,
+            "status": "current"
+        },
+        {
+            "chunk_id": "ed2968f79477c505c49f",
+            "vector_index": 30,
+            "status": "current"
+        },
+        {
+            "chunk_id": "c91a34ca55dcdb27a9ac",
+            "vector_index": 31,
+            "status": "current"
+        },
+        {
+            "chunk_id": "f6766d01cdc3c242567a",
+            "vector_index": 32,
+            "status": "current"
+        }
+    ]
+}
