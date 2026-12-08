@@ -6,8 +6,8 @@ from dotenv import load_dotenv
 
 AGENT_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = AGENT_ROOT.parents[1]
-load_dotenv(AGENT_ROOT / ".env")
 load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(AGENT_ROOT / ".env")
 
 ANOMALY_SERVICE_URL = os.getenv(
     "ANOMALY_SERVICE_URL", "http://127.0.0.1:8001"

@@ -9,8 +9,8 @@ from dotenv import load_dotenv
 
 
 AGENT_ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(AGENT_ROOT / ".env")
 load_dotenv(AGENT_ROOT.parents[1] / ".env")
+load_dotenv(AGENT_ROOT / ".env")
 
 
 def get_connection():
