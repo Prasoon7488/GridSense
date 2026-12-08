@@ -4,6 +4,7 @@
     "index_type": "IndexFlatIP",
     "similarity": "cosine_similarity_for_normalized_vectors",
     "document_filter": "current_only",
+    "text_source": "complete_searchable_text",
     "number_of_chunks": 33,
     "chunks": [
         {
